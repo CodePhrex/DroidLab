@@ -84,6 +84,29 @@ internal static class Program
             }
         }
         finally { window.Close(); }
+        CheckWorkspaceOutput();
+    }
+
+    private static void CheckWorkspaceOutput()
+    {
+        var window = new DroidLab.Desktop.MainWindow();
+        try
+        {
+            var output = (System.Windows.Controls.TextBox)window.FindName("Output");
+            var toggle = (System.Windows.Controls.Primitives.ToggleButton)window.FindName("OutputCollapse");
+            var row = (System.Windows.Controls.RowDefinition)window.FindName("OutputRow");
+            var navigation = (System.Windows.Controls.ListBox)window.FindName("Navigation");
+            output.Text = "Regression evidence";
+            row.Height = new GridLength(240);
+            toggle.IsChecked = true;
+            Check(output.Visibility == Visibility.Collapsed && row.Height.IsAuto, "Console collapses");
+            navigation.SelectedIndex = 1;
+            Check(output.Visibility == Visibility.Collapsed, "Navigation preserves collapsed console");
+            toggle.IsChecked = false;
+            Check(output.Visibility == Visibility.Visible && row.Height.Value == 240, "Console restores height");
+            Check(output.Text == "Regression evidence", "Console preserves text");
+        }
+        finally { window.Close(); }
     }
 
     private static void CheckPointerMapping(RotaryKnob knob)
