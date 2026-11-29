@@ -41,7 +41,49 @@ internal static class Program
         Check(reading.Value == 75, "Updated reading");
         meter.IsIndeterminate = true;
         Check(meterPeer.GetPattern(PatternInterface.RangeValue) == null, "Indeterminate reading hides numeric range");
+        CheckThemeTemplates();
         Console.WriteLine("WPF runtime control smoke checks passed.");
+    }
+
+    private static void CheckThemeTemplates()
+    {
+        var app = new Application();
+        app.Resources.MergedDictionaries.Add(new ResourceDictionary {
+            Source = new Uri("pack://application:,,,/DroidLab.Desktop;component/Themes/Obsidian.xaml") });
+        app.Resources.MergedDictionaries.Add(new ResourceDictionary {
+            Source = new Uri("pack://application:,,,/DroidLab.Desktop;component/Themes/Components.xaml") });
+        var panel = new System.Windows.Controls.StackPanel();
+        var combo = new System.Windows.Controls.ComboBox { Style = (Style)app.FindResource("DroidLabDropdown") };
+        combo.Items.Add("Sample"); combo.SelectedIndex = 0;
+        var expander = new System.Windows.Controls.Expander { Header = "Sample", Content = "Details" };
+        var scroll = new System.Windows.Controls.Primitives.ScrollBar { Height = 100, Maximum = 100, ViewportSize = 20 };
+        var knob = new RotaryKnob { Width = 100, Height = 100 };
+        panel.Children.Add(combo); panel.Children.Add(expander); panel.Children.Add(scroll); panel.Children.Add(knob);
+        var window = new Window { Content = panel, Width = 320, Height = 420, ShowInTaskbar = false };
+        try
+        {
+            window.Show();
+            foreach (bool light in new[] { false, true })
+            {
+                var ink = light ? "#172536" : "#F2F6FC";
+                var surface = light ? "#FFFFFF" : "#182433";
+                var edge = light ? "#A8B8C8" : "#344358";
+                foreach (var pair in new[] { ("Ink", ink), ("Surface", surface), ("Edge", edge) })
+                    app.Resources[pair.Item1] = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(pair.Item2));
+                window.UpdateLayout();
+                combo.ApplyTemplate(); expander.ApplyTemplate(); scroll.ApplyTemplate(); knob.ApplyTemplate();
+                Check(Equals(combo.Foreground, app.Resources["Ink"]), "ComboBox theme foreground");
+                Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
+                Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
+                Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
+                Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
+                Check(Equals(scroll.Background, app.Resources["Surface"]), "ScrollBar theme surface");
+                Check(scroll.Template.FindName("PART_Track", scroll) is System.Windows.Controls.Primitives.Track track && track.Thumb != null, "ScrollBar track and thumb");
+                Check(knob.Template.TargetType == typeof(RotaryKnob) && knob.Template.FindName("PART_Track", knob) == null, "Rotary template survives theme switch");
+            }
+        }
+        finally { window.Close(); }
     }
 
     private static void CheckPointerMapping(RotaryKnob knob)
