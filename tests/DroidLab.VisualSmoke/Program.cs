@@ -125,9 +125,16 @@ internal static class Program
             Check(navigation.Items.Count == 18, "All workspace routes available");
             foreach (bool light in new[] { false, true, false })
             {
-                var ink = light ? "#172536" : "#F2F6FC";
-                Application.Current.Resources["Ink"] = new System.Windows.Media.SolidColorBrush(
-                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(ink));
+                // Exercise the production palette without persisting a test preference.
+                var apply = typeof(DroidLab.Desktop.MainWindow).GetMethod("ApplyAppearance",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                    ?? throw new Exception("Missing production appearance handler");
+                var modeType = apply.GetParameters()[0].ParameterType;
+                apply.Invoke(window, new[] { Enum.Parse(modeType, light ? "Light" : "Dark") });
+                var expectedInk = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(light ? "#172536" : "#F2F6FC");
+                var expectedCanvas = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(light ? "#F4F7FA" : "#0B1119");
+                Check(((System.Windows.Media.SolidColorBrush)Application.Current.Resources["Ink"]).Color == expectedInk, "Production theme ink");
+                Check(((System.Windows.Media.SolidColorBrush)Application.Current.Resources["Canvas"]).Color == expectedCanvas, "Production theme canvas");
                 window.UpdateLayout();
                 Check(window.IsVisible, "Navigation host remains visible after theme resource switch");
             foreach (bool compact in new[] { false, true, false })
