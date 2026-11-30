@@ -47,7 +47,7 @@ internal static class Program
 
     private static void CheckThemeTemplates()
     {
-        var app = new Application();
+        var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.Resources.MergedDictionaries.Add(new ResourceDictionary {
             Source = new Uri("pack://application:,,,/DroidLab.Desktop;component/Themes/Obsidian.xaml") });
         app.Resources.MergedDictionaries.Add(new ResourceDictionary {
@@ -85,6 +85,7 @@ internal static class Program
         }
         finally { window.Close(); }
         CheckWorkspaceOutput();
+        CheckCompactNavigation();
     }
 
     private static void CheckWorkspaceOutput()
@@ -105,6 +106,39 @@ internal static class Program
             toggle.IsChecked = false;
             Check(output.Visibility == Visibility.Visible && row.Height.Value == 240, "Console restores height");
             Check(output.Text == "Regression evidence", "Console preserves text");
+        }
+        finally { window.Close(); }
+    }
+
+    private static void CheckCompactNavigation()
+    {
+        var window = new DroidLab.Desktop.MainWindow();
+        try
+        {
+            window.Show();
+            window.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() => { }));
+            Check(window.IsVisible, "Compact navigation test host is visible");
+            var toggle = (System.Windows.Controls.Primitives.ToggleButton)window.FindName("CompactNavigation");
+            var navigation = (System.Windows.Controls.ListBox)window.FindName("Navigation");
+            var search = (System.Windows.Controls.TextBox)window.FindName("ModuleSearch");
+            var root = (System.Windows.Controls.Grid)window.Content;
+            Check(navigation.Items.Count == 18, "All workspace routes available");
+            foreach (bool compact in new[] { false, true, false })
+            {
+                toggle.IsChecked = compact;
+                window.UpdateLayout();
+                Check(root.ColumnDefinitions[0].Width.Value == (compact ? 76 : 268), "Sidebar width follows toggle");
+                var header = (System.Windows.Controls.StackPanel)window.FindName("NavigationHeader");
+                var expected = compact ? Visibility.Collapsed : Visibility.Visible;
+                Check(header.Visibility == expected && search.Visibility == expected, "Explicit header and search visibility follows sidebar mode");
+                Check(search.IsVisible != compact, $"Search visibility follows sidebar mode (compact={compact}, window={window.IsVisible}, header={header.IsVisible}, search={search.IsVisible})");
+                navigation.SelectedIndex = 1;
+                navigation.ScrollIntoView(navigation.SelectedItem);
+                window.UpdateLayout();
+                var item = (System.Windows.Controls.ListBoxItem)navigation.ItemContainerGenerator.ContainerFromIndex(1);
+                Check(item != null && AutomationProperties.GetName(item) == navigation.SelectedItem.ToString(), "Navigation accessible name preserved");
+                Check(navigation.SelectedIndex == 1, "Navigation selection preserved");
+            }
         }
         finally { window.Close(); }
     }
