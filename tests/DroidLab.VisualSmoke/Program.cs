@@ -123,6 +123,13 @@ internal static class Program
             var search = (System.Windows.Controls.TextBox)window.FindName("ModuleSearch");
             var root = (System.Windows.Controls.Grid)window.Content;
             Check(navigation.Items.Count == 18, "All workspace routes available");
+            foreach (bool light in new[] { false, true, false })
+            {
+                var ink = light ? "#172536" : "#F2F6FC";
+                Application.Current.Resources["Ink"] = new System.Windows.Media.SolidColorBrush(
+                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(ink));
+                window.UpdateLayout();
+                Check(window.IsVisible, "Navigation host remains visible after theme resource switch");
             foreach (bool compact in new[] { false, true, false })
             {
                 toggle.IsChecked = compact;
@@ -138,6 +145,7 @@ internal static class Program
                 var item = (System.Windows.Controls.ListBoxItem)navigation.ItemContainerGenerator.ContainerFromIndex(1);
                 Check(item != null && AutomationProperties.GetName(item) == navigation.SelectedItem.ToString(), "Navigation accessible name preserved");
                 Check(navigation.SelectedIndex == 1, "Navigation selection preserved");
+            }
             }
         }
         finally { window.Close(); }
