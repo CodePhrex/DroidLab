@@ -22,3 +22,10 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 ## UI-03 acceptance candidate
 - [Windows x64 artifact](https://github.com/CodePhrex/DroidLab/actions/runs/46051489168/artifacts/15224512285) (PR #52 build; artifact metadata verified 2026-11-27).
 - On Windows, verify splash and icon, keyboard focus, knob pointer snapping and endpoints, meter unknown states, inputs and dropdowns in both themes. Capture actual screenshots and record pass/fail with build SHA. Do not mark visual acceptance based on CI alone.
+
+## Evidence update — 2026-11-29
+- PR #60: live control theme regression merged; Windows CI #116 passed.
+- PR #61: collapsible output merged; Windows CI #118 passed.
+- PR #62: workspace regression merged; Windows CI #120 passed for head `a079cef224c08540fd3abf59ac50e2dc213711b2` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/46291107100)). [Release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/46291107100/artifacts/15322046472) metadata verified unexpired.
+- UI-04 navigation glyphs proposed on this branch; CI and runtime validation pending. Compact toggle and transitions outstanding.
+- Issue #54 remains open; actual Windows screenshots, reference approval and owner acceptance outstanding. No scores assigned. Sprint 29 remains gated.
