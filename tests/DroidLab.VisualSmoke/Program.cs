@@ -126,7 +126,10 @@ internal static class Program
                 toggle.IsChecked = compact;
                 window.UpdateLayout();
                 Check(root.ColumnDefinitions[0].Width.Value == (compact ? 76 : 268), "Sidebar width follows toggle");
-                Check(search.IsVisible != compact, "Search visibility follows sidebar mode");
+                var header = (System.Windows.Controls.StackPanel)window.FindName("NavigationHeader");
+                var expected = compact ? Visibility.Collapsed : Visibility.Visible;
+                Check(header.Visibility == expected && search.Visibility == expected, "Explicit header and search visibility follows sidebar mode");
+                Check(search.IsVisible != compact, $"Search visibility follows sidebar mode (compact={compact}, window={window.IsVisible}, header={header.IsVisible}, search={search.IsVisible})");
                 navigation.SelectedIndex = 1;
                 navigation.ScrollIntoView(navigation.SelectedItem);
                 window.UpdateLayout();
