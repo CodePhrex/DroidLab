@@ -47,7 +47,7 @@ internal static class Program
 
     private static void CheckThemeTemplates()
     {
-        var app = new Application();
+        var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         app.Resources.MergedDictionaries.Add(new ResourceDictionary {
             Source = new Uri("pack://application:,,,/DroidLab.Desktop;component/Themes/Obsidian.xaml") });
         app.Resources.MergedDictionaries.Add(new ResourceDictionary {
@@ -116,6 +116,8 @@ internal static class Program
         try
         {
             window.Show();
+            window.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() => { }));
+            Check(window.IsVisible, "Compact navigation test host is visible");
             var toggle = (System.Windows.Controls.Primitives.ToggleButton)window.FindName("CompactNavigation");
             var navigation = (System.Windows.Controls.ListBox)window.FindName("Navigation");
             var search = (System.Windows.Controls.TextBox)window.FindName("ModuleSearch");
