@@ -113,7 +113,9 @@ internal static class Program
 
     private static void CheckCompactNavigation()
     {
-        var window = new DroidLab.Desktop.MainWindow();
+        var directory = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "DroidLab-VisualSmoke-" + Guid.NewGuid().ToString("N"));
+        var preferencePath = System.IO.Path.Combine(directory, "appearance.txt");
+        var window = new DroidLab.Desktop.MainWindow(preferencePath);
         try
         {
             window.Show();
@@ -126,12 +128,11 @@ internal static class Program
             Check(navigation.Items.Count == 18, "All workspace routes available");
             foreach (bool light in new[] { false, true, false })
             {
-                // Exercise the production palette without persisting a test preference.
-                var apply = typeof(DroidLab.Desktop.MainWindow).GetMethod("ApplyAppearance",
-                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
-                    ?? throw new Exception("Missing production appearance handler");
-                var modeType = apply.GetParameters()[0].ParameterType;
-                apply.Invoke(window, new[] { Enum.Parse(modeType, light ? "Light" : "Dark") });
+                var picker = (System.Windows.Controls.ComboBox)window.FindName("AppearancePicker");
+                var mode = light ? "Light" : "Dark";
+                picker.SelectedItem = Enum.Parse(picker.SelectedItem.GetType(), mode);
+                if (light || System.IO.File.Exists(preferencePath))
+                    Check(System.IO.File.ReadAllText(preferencePath) == mode, "Production selector persists isolated preference");
                 var expectedInk = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(light ? "#172536" : "#F2F6FC");
                 var expectedCanvas = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(light ? "#F4F7FA" : "#0B1119");
                 Check(((System.Windows.Media.SolidColorBrush)Application.Current.Resources["Ink"]).Color == expectedInk, "Production theme ink");
@@ -156,7 +157,7 @@ internal static class Program
             }
             }
         }
-        finally { window.Close(); }
+        finally { window.Close(); if (System.IO.Directory.Exists(directory)) System.IO.Directory.Delete(directory, true); }
     }
 
     private static void CheckNavigationTransition()
