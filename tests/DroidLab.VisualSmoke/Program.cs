@@ -86,6 +86,7 @@ internal static class Program
         finally { window.Close(); }
         CheckWorkspaceOutput();
         CheckCompactNavigation();
+        CheckNavigationTransition();
     }
 
     private static void CheckWorkspaceOutput()
@@ -154,6 +155,32 @@ internal static class Program
                 Check(navigation.SelectedIndex == 1, "Navigation selection preserved");
             }
             }
+        }
+        finally { window.Close(); }
+    }
+
+    private static void CheckNavigationTransition()
+    {
+        var window = new DroidLab.Desktop.MainWindow();
+        try
+        {
+            var heading = (System.Windows.Controls.TextBlock)window.FindName("Heading");
+            var navigation = (System.Windows.Controls.ListBox)window.FindName("Navigation");
+            navigation.SelectedIndex = 1;
+            Check(!heading.HasAnimatedProperties, "Unloaded navigation skips animation");
+            window.Show();
+            window.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() => { }));
+            foreach (int index in new[] { 2, 3, 1 })
+            {
+                navigation.SelectedIndex = index;
+                Check(heading.Text == navigation.SelectedItem.ToString(), "Rapid navigation updates heading");
+                if (!SystemParameters.ClientAreaAnimation || SystemParameters.HighContrast)
+                    Check(!heading.HasAnimatedProperties && heading.Opacity == 1, "Reduced motion or high contrast skips animation");
+                else
+                    Check(heading.HasAnimatedProperties, "Loaded navigation starts heading animation");
+            }
+            heading.BeginAnimation(UIElement.OpacityProperty, null);
+            Check(heading.Opacity == 1, "Heading restores base opacity");
         }
         finally { window.Close(); }
     }
