@@ -20,3 +20,9 @@ foreach ($tag in @('TextBox','ComboBox')) {
   }
 }
 Write-Host 'UI-03 static XAML regression checks passed.'
+
+$thumbnail = $xaml.SelectSingleNode("//w:ListBox[@x:Name='DeviceCards']//w:Viewbox", $ns)
+if (!$thumbnail -or $thumbnail.GetAttribute('Focusable') -ne 'False' -or $thumbnail.GetAttribute('IsHitTestVisible') -ne 'False') { throw 'Decorative device thumbnail must not intercept focus or input' }
+if ($thumbnail.HasAttribute('AutomationProperties.AccessibilityView')) { throw 'Unsupported WPF automation property on device thumbnail' }
+if (!$thumbnail.SelectSingleNode('w:Canvas/w:Rectangle', $ns)) { throw 'Device thumbnail vector geometry missing' }
+Write-Host 'UI-05 device thumbnail static regression checks passed.'
