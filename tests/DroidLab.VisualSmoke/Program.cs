@@ -84,9 +84,49 @@ internal static class Program
             }
         }
         finally { window.Close(); }
+        CheckDeviceThumbnail();
         CheckWorkspaceOutput();
         CheckCompactNavigation();
         CheckNavigationTransition();
+    }
+
+    private static void CheckDeviceThumbnail()
+    {
+        var workspace = new DroidLab.Desktop.MainWindow();
+        var cards = (System.Windows.Controls.ListBox)workspace.FindName("DeviceCards");
+        var card = (System.Windows.Controls.Border)cards.ItemTemplate.LoadContent();
+        card.DataContext = new { Serial = "Synthetic QA", Transport = "Test", State = "Offline", Details = "No hardware" };
+        var host = new Window { Content = card, Width = 320, Height = 180, ShowInTaskbar = false };
+        try
+        {
+            host.Show();
+            var grid = (System.Windows.Controls.Grid)card.Child;
+            var thumbnail = (System.Windows.Controls.Viewbox)grid.Children[0];
+            var canvas = (System.Windows.Controls.Canvas)thumbnail.Child;
+            var frame = (System.Windows.Shapes.Rectangle)canvas.Children[0];
+            var screen = (System.Windows.Shapes.Rectangle)canvas.Children[1];
+            Check(!thumbnail.IsHitTestVisible && !thumbnail.Focusable, "Thumbnail does not intercept input");
+            Check(canvas.Children.Count == 4 && frame.RadiusX > 0, "Device illustration geometry");
+            var resources = Application.Current.Resources;
+            var oldCanvas = resources["Canvas"];
+            var oldSurface = resources["Surface"];
+            try
+            {
+                foreach (var color in new[] { "#0B1119", "#F4F7FA", "#0B1119" })
+                {
+                    var brush = new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(color));
+                    resources["Canvas"] = brush;
+                    resources["Surface"] = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Gray);
+                    host.UpdateLayout();
+                    Check(Equals(frame.Fill, brush) && Equals(screen.Fill, resources["Surface"]), "Thumbnail follows theme resources");
+                    Check(thumbnail.ActualWidth > 0 && thumbnail.ActualHeight > 0, "Thumbnail has rendered layout");
+                }
+            }
+            finally { resources["Canvas"] = oldCanvas; resources["Surface"] = oldSurface; }
+            var labels = (System.Windows.Controls.StackPanel)grid.Children[1];
+            Check(((System.Windows.Controls.TextBlock)labels.Children[0]).Text == "Synthetic QA", "Device identity binding preserved");
+        }
+        finally { host.Close(); workspace.Close(); }
     }
 
     private static void CheckWorkspaceOutput()
