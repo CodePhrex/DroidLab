@@ -63,7 +63,7 @@ internal static class Program
         try
         {
             window.Show();
-            foreach (bool light in new[] { false, true })
+            foreach (bool light in new[] { false, true, false })
             {
                 var ink = light ? "#172536" : "#F2F6FC";
                 var surface = light ? "#FFFFFF" : "#182433";
@@ -78,6 +78,19 @@ internal static class Program
                 Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
                 Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
+                var header = expander.Template.FindName("HeaderSite", expander) as System.Windows.Controls.Primitives.ToggleButton
+                    ?? throw new Exception("Missing themed Expander header");
+                header.ApplyTemplate();
+                var chevron = header.Template.FindName("Chevron", header) as System.Windows.Controls.TextBlock
+                    ?? throw new Exception("Missing Expander chevron");
+                Check(Equals(header.Foreground, app.Resources["Ink"]) && Equals(chevron.Foreground, app.Resources["Ink"]), "Rendered Expander header follows theme");
+                var details = (System.Windows.Controls.ContentPresenter)expander.Template.FindName("ExpandSite", expander);
+                expander.IsExpanded = true;
+                window.UpdateLayout();
+                Check(header.IsChecked == true && details.Visibility == Visibility.Visible, "Expander opens");
+                expander.IsExpanded = false;
+                window.UpdateLayout();
+                Check(header.IsChecked == false && details.Visibility == Visibility.Collapsed, "Expander closes");
                 Check(Equals(scroll.Background, app.Resources["Surface"]), "ScrollBar theme surface");
                 Check(scroll.Template.FindName("PART_Track", scroll) is System.Windows.Controls.Primitives.Track track && track.Thumb != null, "ScrollBar track and thumb");
                 Check(knob.Template.TargetType == typeof(RotaryKnob) && knob.Template.FindName("PART_Track", knob) == null, "Rotary template survives theme switch");
