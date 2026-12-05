@@ -62,7 +62,50 @@
     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.65"/></Trigger>
   </Style.Triggers>
 </Style>
-<Style TargetType="Expander"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Background" Value="{DynamicResource Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource Edge}"/></Style>
+<Style TargetType="Expander">
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+    <Setter Property="Background" Value="{DynamicResource Surface}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="Expander">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <DockPanel>
+                        <ToggleButton x:Name="HeaderSite" DockPanel.Dock="Top"
+                            Foreground="{TemplateBinding Foreground}" Background="{TemplateBinding Background}"
+                            HorizontalContentAlignment="Stretch"
+                            IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                            AutomationProperties.Name="Expand or collapse section">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="8" BorderThickness="1" BorderBrush="Transparent">
+                                        <DockPanel>
+                                            <TextBlock x:Name="Chevron" DockPanel.Dock="Left" Text="&#x25B8;" Margin="0,0,8,0" Foreground="{TemplateBinding Foreground}"/>
+                                            <ContentPresenter RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}"/>
+                                        </DockPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chevron" Property="Text" Value="&#x25BE;"/></Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="HeaderBorder" Property="BorderBrush" Value="{DynamicResource Ink}"/></Trigger>
+                                        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="HeaderBorder" Property="Opacity" Value="0.55"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                            <ContentPresenter ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}"/>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" Margin="{TemplateBinding Padding}"/>
+                    </DockPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsExpanded" Value="True"><Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/></Trigger>
+                    <Trigger Property="ExpandDirection" Value="Up"><Setter TargetName="HeaderSite" Property="DockPanel.Dock" Value="Bottom"/></Trigger>
+                    <Trigger Property="ExpandDirection" Value="Left"><Setter TargetName="HeaderSite" Property="DockPanel.Dock" Value="Right"/></Trigger>
+                    <Trigger Property="ExpandDirection" Value="Right"><Setter TargetName="HeaderSite" Property="DockPanel.Dock" Value="Left"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
 
 <Style x:Key="DroidLabScrollPage" TargetType="RepeatButton">
   <Setter Property="Focusable" Value="False"/>
