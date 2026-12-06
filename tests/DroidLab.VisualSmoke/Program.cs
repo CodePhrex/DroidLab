@@ -95,6 +95,11 @@ internal static class Program
                 Check(header.IsChecked == false && details.Visibility == Visibility.Collapsed, "Expander closes");
                 Check(Equals(scroll.Background, app.Resources["Surface"]), "ScrollBar theme surface");
                 Check(scroll.Template.FindName("PART_Track", scroll) is System.Windows.Controls.Primitives.Track track && track.Thumb != null, "ScrollBar track and thumb");
+                var scrollTrack = (System.Windows.Controls.Primitives.Track)scroll.Template.FindName("PART_Track", scroll);
+                scrollTrack.Thumb.ApplyTemplate();
+                Check(Equals(scrollTrack.Thumb.Background, app.Resources["Edge"]), "ScrollBar thumb follows theme");
+                var grip = scrollTrack.Thumb.Template.FindName("Grip", scrollTrack.Thumb) as System.Windows.Controls.Border;
+                Check(grip != null && Equals(grip.Background, app.Resources["Edge"]), "Rendered scrollbar grip follows theme");
                 Check(knob.Template.TargetType == typeof(RotaryKnob) && knob.Template.FindName("PART_Track", knob) == null, "Rotary template survives theme switch");
             }
         }
