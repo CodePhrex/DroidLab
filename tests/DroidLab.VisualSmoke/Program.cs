@@ -77,6 +77,8 @@ internal static class Program
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
                 Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
                 Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
+                var selection = (System.Windows.Controls.ContentPresenter)combo.Template.FindName("Selection", combo);
+                Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
                 var header = expander.Template.FindName("HeaderSite", expander) as System.Windows.Controls.Primitives.ToggleButton
                     ?? throw new Exception("Missing themed Expander header");
