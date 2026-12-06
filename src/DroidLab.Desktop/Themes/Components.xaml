@@ -28,7 +28,7 @@
     <Setter Property="Background" Value="{DynamicResource Surface}"/>
     <Setter Property="Padding" Value="9,6"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
-      <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+      <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}"/></Border>
       <ControlTemplate.Triggers>
         <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="{DynamicResource Edge}"/></Trigger>
         <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemBorder" Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter TargetName="ItemBorder" Property="BorderThickness" Value="2,0,0,0"/></Trigger>
@@ -45,7 +45,7 @@
           </Border>
         </ControlTemplate></ToggleButton.Template>
       </ToggleButton>
-      <ContentPresenter x:Name="Selection" IsHitTestVisible="False" Margin="10,5,30,5" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+      <ContentPresenter x:Name="Selection" TextElement.Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Margin="10,5,30,5" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
       <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="4,2,30,2" Style="{StaticResource DroidLabTextInput}" IsReadOnly="{TemplateBinding IsReadOnly}"/>
       <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
         <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Edge}" BorderThickness="1" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
