@@ -72,10 +72,11 @@
                 <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                     <DockPanel>
                         <ToggleButton x:Name="HeaderSite" DockPanel.Dock="Top"
+                            AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
                             Foreground="{TemplateBinding Foreground}" Background="{TemplateBinding Background}"
                             HorizontalContentAlignment="Stretch"
                             IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                            AutomationProperties.Name="Expand or collapse section">
+                            >
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="ToggleButton">
                                     <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="8" BorderThickness="1" BorderBrush="Transparent">
