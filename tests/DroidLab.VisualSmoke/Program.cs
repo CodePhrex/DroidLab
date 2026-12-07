@@ -77,10 +77,17 @@ internal static class Program
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
                 Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
                 Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
+                var selection = (System.Windows.Controls.ContentPresenter)combo.Template.FindName("Selection", combo);
+                Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
                 var header = expander.Template.FindName("HeaderSite", expander) as System.Windows.Controls.Primitives.ToggleButton
                     ?? throw new Exception("Missing themed Expander header");
                 header.ApplyTemplate();
+                var sectionName = light ? "Light section" : "Dark section";
+                expander.Header = sectionName;
+                window.UpdateLayout();
+                Check(AutomationProperties.GetName(header) == sectionName, "Expander accessible name follows section header");
+
                 var chevron = header.Template.FindName("Chevron", header) as System.Windows.Controls.TextBlock
                     ?? throw new Exception("Missing Expander chevron");
                 Check(Equals(header.Foreground, app.Resources["Ink"]) && Equals(chevron.Foreground, app.Resources["Ink"]), "Rendered Expander header follows theme");
@@ -93,6 +100,11 @@ internal static class Program
                 Check(header.IsChecked == false && details.Visibility == Visibility.Collapsed, "Expander closes");
                 Check(Equals(scroll.Background, app.Resources["Surface"]), "ScrollBar theme surface");
                 Check(scroll.Template.FindName("PART_Track", scroll) is System.Windows.Controls.Primitives.Track track && track.Thumb != null, "ScrollBar track and thumb");
+                var scrollTrack = (System.Windows.Controls.Primitives.Track)scroll.Template.FindName("PART_Track", scroll);
+                scrollTrack.Thumb.ApplyTemplate();
+                Check(Equals(scrollTrack.Thumb.Background, app.Resources["Edge"]), "ScrollBar thumb follows theme");
+                var grip = scrollTrack.Thumb.Template.FindName("Grip", scrollTrack.Thumb) as System.Windows.Controls.Border;
+                Check(grip != null && Equals(grip.Background, app.Resources["Edge"]), "Rendered scrollbar grip follows theme");
                 Check(knob.Template.TargetType == typeof(RotaryKnob) && knob.Template.FindName("PART_Track", knob) == null, "Rotary template survives theme switch");
             }
         }
