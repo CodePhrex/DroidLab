@@ -77,6 +77,18 @@ internal static class Program
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
                 Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
                 Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
+                var dropToggle = (System.Windows.Controls.Primitives.ToggleButton)combo.Template.FindName("DropToggle", combo);
+                dropToggle.ApplyTemplate();
+                var dropSurface = System.Windows.Media.VisualTreeHelper.GetChild(dropToggle, 0) as System.Windows.Controls.Border
+                    ?? throw new Exception("Missing rendered dropdown surface");
+                Check(Equals(dropSurface.Background, combo.Background), "Rendered dropdown surface follows theme");
+                var customSurface = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.SlateGray);
+                combo.Background = customSurface;
+                window.UpdateLayout();
+                Check(Equals(dropSurface.Background, customSurface), "Rendered dropdown honors control background");
+                combo.ClearValue(System.Windows.Controls.Control.BackgroundProperty);
+                window.UpdateLayout();
+                Check(Equals(dropSurface.Background, app.Resources["Surface"]), "Rendered dropdown restores theme surface");
                 var selection = (System.Windows.Controls.ContentPresenter)combo.Template.FindName("Selection", combo);
                 Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
