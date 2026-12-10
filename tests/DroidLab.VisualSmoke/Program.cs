@@ -91,6 +91,12 @@ internal static class Program
                 var chevron = header.Template.FindName("Chevron", header) as System.Windows.Controls.TextBlock
                     ?? throw new Exception("Missing Expander chevron");
                 Check(Equals(header.Foreground, app.Resources["Ink"]) && Equals(chevron.Foreground, app.Resources["Ink"]), "Rendered Expander header follows theme");
+                // Inspect the actual header content, not only the toggle and chevron.
+                var headerContent = header.Content as System.Windows.Controls.ContentPresenter
+                    ?? throw new Exception("Missing Expander header content presenter");
+                Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty),
+                    app.Resources["Ink"]), "Expander header content follows live theme");
+                Check(headerContent.Content?.ToString() == sectionName, "Expander header content follows live label");
                 var details = (System.Windows.Controls.ContentPresenter)expander.Template.FindName("ExpandSite", expander);
                 expander.IsExpanded = true;
                 window.UpdateLayout();
@@ -105,6 +111,22 @@ internal static class Program
                 Check(Equals(scrollTrack.Thumb.Background, app.Resources["Edge"]), "ScrollBar thumb follows theme");
                 var grip = scrollTrack.Thumb.Template.FindName("Grip", scrollTrack.Thumb) as System.Windows.Controls.Border;
                 Check(grip != null && Equals(grip.Background, app.Resources["Edge"]), "Rendered scrollbar grip follows theme");
+                // Exercise the horizontal template as well as the vertical one.
+                scroll.Orientation = System.Windows.Controls.Orientation.Horizontal;
+                scroll.Height = 14;
+                scroll.Width = 200;
+                window.UpdateLayout();
+                scroll.ApplyTemplate();
+                var horizontalTrack = scroll.Template.FindName("PART_Track", scroll) as System.Windows.Controls.Primitives.Track
+                    ?? throw new Exception("Missing horizontal scrollbar track");
+                Check(horizontalTrack.Orientation == System.Windows.Controls.Orientation.Horizontal, "Horizontal scrollbar orientation");
+                horizontalTrack.Thumb.ApplyTemplate();
+                var horizontalGrip = horizontalTrack.Thumb.Template.FindName("Grip", horizontalTrack.Thumb) as System.Windows.Controls.Border;
+                Check(horizontalGrip != null && Equals(horizontalGrip.Background, app.Resources["Edge"]), "Horizontal scrollbar grip follows theme");
+                scroll.Orientation = System.Windows.Controls.Orientation.Vertical;
+                scroll.ClearValue(FrameworkElement.WidthProperty);
+                scroll.Height = 100;
+                window.UpdateLayout();
                 Check(knob.Template.TargetType == typeof(RotaryKnob) && knob.Template.FindName("PART_Track", knob) == null, "Rotary template survives theme switch");
             }
         }
