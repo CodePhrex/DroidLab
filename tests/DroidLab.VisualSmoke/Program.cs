@@ -89,6 +89,21 @@ internal static class Program
                 combo.ClearValue(System.Windows.Controls.Control.BackgroundProperty);
                 window.UpdateLayout();
                 Check(Equals(dropSurface.Background, app.Resources["Surface"]), "Rendered dropdown restores theme surface");
+                var popup = (System.Windows.Controls.Primitives.Popup)combo.Template.FindName("PART_Popup", combo);
+                var popupSurface = popup.Child as System.Windows.Controls.Border
+                    ?? throw new Exception("Missing popup surface");
+                Check(Equals(popupSurface.Background, combo.Background) && Equals(popupSurface.BorderBrush, combo.BorderBrush), "Popup surface follows owner theme");
+                var customEdge = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Coral);
+                combo.Background = customSurface;
+                combo.BorderBrush = customEdge;
+                combo.IsDropDownOpen = true;
+                window.UpdateLayout();
+                Check(Equals(popupSurface.Background, customSurface) && Equals(popupSurface.BorderBrush, customEdge), "Open popup honors owner overrides");
+                combo.IsDropDownOpen = false;
+                combo.ClearValue(System.Windows.Controls.Control.BackgroundProperty);
+                combo.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
+                window.UpdateLayout();
+                Check(Equals(popupSurface.Background, combo.Background) && Equals(popupSurface.BorderBrush, combo.BorderBrush), "Popup restores owner theme");
                 var selection = (System.Windows.Controls.ContentPresenter)combo.Template.FindName("Selection", combo);
                 Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
