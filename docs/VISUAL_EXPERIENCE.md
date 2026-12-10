@@ -34,3 +34,7 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 - UI-04: PR #69 navigation transition regression merged; main Windows CI run 46609089580 passed. PR #70 production appearance selector and isolated preference regression merged at `178907a085cd8f7fc4f7c6a292b5a8220f2a9a0d`; exact-head Windows CI #143 ([run](https://github.com/CodePhrex/DroidLab/actions/runs/46682569927)) passed.
 - UI-05: original generic theme-aware device-card vector proposed on this branch; CI and runtime visual validation pending. Illustration is not a device model identification or hardware evidence.
 - Issue #54 remains open; UI acceptance, reference approvals, actual screenshots and scores remain outstanding. Sprint 29 remains gated.
+
+## Evidence update — 2026-12-10
+- UI-03: PR #75 merged into main at `4bfe9ad183769828ad45cad82336a2319511661b`; exact-head Windows CI #162 ([run](https://github.com/CodePhrex/DroidLab/actions/runs/48548524282)) passed, including Expander and horizontal scrollbar runtime regression. [Release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/48548524282/artifacts/16408206412) metadata verified unexpired.
+- PR #76 proposes rendered dropdown background binding and runtime override/restoration coverage; fresh CI required. Issue #54 remains open; no new Windows screenshots or owner acceptance. Sprint 29 remains gated.
