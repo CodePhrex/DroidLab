@@ -91,6 +91,12 @@ internal static class Program
                 var chevron = header.Template.FindName("Chevron", header) as System.Windows.Controls.TextBlock
                     ?? throw new Exception("Missing Expander chevron");
                 Check(Equals(header.Foreground, app.Resources["Ink"]) && Equals(chevron.Foreground, app.Resources["Ink"]), "Rendered Expander header follows theme");
+                // Inspect the actual header content, not only the toggle and chevron.
+                var headerContent = header.Content as System.Windows.Controls.ContentPresenter
+                    ?? throw new Exception("Missing Expander header content presenter");
+                Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty),
+                    app.Resources["Ink"]), "Expander header content follows live theme");
+                Check(headerContent.Content?.ToString() == sectionName, "Expander header content follows live label");
                 var details = (System.Windows.Controls.ContentPresenter)expander.Template.FindName("ExpandSite", expander);
                 expander.IsExpanded = true;
                 window.UpdateLayout();
