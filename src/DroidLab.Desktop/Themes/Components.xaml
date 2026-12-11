@@ -46,7 +46,7 @@
         </ControlTemplate></ToggleButton.Template>
       </ToggleButton>
       <ContentPresenter x:Name="Selection" TextElement.Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Margin="10,5,30,5" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
-      <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="4,2,30,2" Style="{StaticResource DroidLabTextInput}" IsReadOnly="{TemplateBinding IsReadOnly}"/>
+      <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="4,2,30,2" Style="{StaticResource DroidLabTextInput}" IsReadOnly="{TemplateBinding IsReadOnly}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" BorderBrush="{TemplateBinding BorderBrush}"/>
       <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
         <Border x:Name="DropDownSurface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
           <ScrollViewer CanContentScroll="True"><ItemsPresenter/></ScrollViewer>
