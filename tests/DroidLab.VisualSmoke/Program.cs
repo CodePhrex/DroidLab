@@ -120,13 +120,14 @@ internal static class Program
                 Check(Equals(editor.Foreground, customInk) && Equals(editor.CaretBrush, customInk)
                     && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
                 Check(editor.Visibility == Visibility.Visible, "Editable dropdown input is visible");
-                Check(Equals(editor.BorderBrush, combo.BorderBrush), "Editable dropdown border follows owner");
+                Check(Equals(editor.BorderBrush, combo.BorderBrush) && editor.BorderThickness == combo.BorderThickness, "Editable dropdown border follows owner");
                 Check(popupSurface.BorderThickness == combo.BorderThickness, "Popup thickness follows owner override");
                 combo.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
                 combo.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
                 window.UpdateLayout();
                 Check(Equals(arrow.Stroke, combo.Foreground) && dropSurface.BorderThickness == combo.BorderThickness
-                    && Equals(editor.Foreground, combo.Foreground) && Equals(editor.CaretBrush, combo.Foreground),
+                    && Equals(editor.Foreground, combo.Foreground) && Equals(editor.CaretBrush, combo.Foreground)
+                    && editor.BorderThickness == combo.BorderThickness && popupSurface.BorderThickness == combo.BorderThickness,
                     "Dropdown toggle and editor restore owner theme");
                 combo.IsEditable = false;
                 window.UpdateLayout();
