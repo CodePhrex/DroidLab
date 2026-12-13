@@ -119,6 +119,9 @@ internal static class Program
                     "Dropdown toggle honors owner overrides");
                 Check(Equals(editor.Foreground, customInk) && Equals(editor.CaretBrush, customInk)
                     && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
+                Check(editor.Visibility == Visibility.Visible, "Editable dropdown input is visible");
+                Check(Equals(editor.BorderBrush, combo.BorderBrush), "Editable dropdown border follows owner");
+                Check(popupSurface.BorderThickness == combo.BorderThickness, "Popup thickness follows owner override");
                 combo.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
                 combo.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
                 window.UpdateLayout();
