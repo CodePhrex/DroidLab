@@ -104,6 +104,29 @@ internal static class Program
                 combo.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
                 window.UpdateLayout();
                 Check(Equals(popupSurface.Background, combo.Background) && Equals(popupSurface.BorderBrush, combo.BorderBrush), "Popup restores owner theme");
+                var arrow = dropSurface.Child as System.Windows.Shapes.Path
+                    ?? throw new Exception("Missing dropdown chevron");
+                Check(Equals(arrow.Stroke, combo.Foreground) && dropSurface.BorderThickness == combo.BorderThickness,
+                    "Dropdown toggle follows owner foreground and thickness");
+                var customInk = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Gold);
+                combo.Foreground = customInk;
+                combo.BorderThickness = new Thickness(3);
+                combo.IsEditable = true;
+                window.UpdateLayout();
+                var editor = combo.Template.FindName("PART_EditableTextBox", combo) as System.Windows.Controls.TextBox
+                    ?? throw new Exception("Missing editable dropdown input");
+                Check(Equals(arrow.Stroke, customInk) && dropSurface.BorderThickness == new Thickness(3),
+                    "Dropdown toggle honors owner overrides");
+                Check(Equals(editor.Foreground, customInk) && Equals(editor.CaretBrush, customInk)
+                    && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
+                combo.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
+                combo.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
+                window.UpdateLayout();
+                Check(Equals(arrow.Stroke, combo.Foreground) && dropSurface.BorderThickness == combo.BorderThickness
+                    && Equals(editor.Foreground, combo.Foreground) && Equals(editor.CaretBrush, combo.Foreground),
+                    "Dropdown toggle and editor restore owner theme");
+                combo.IsEditable = false;
+                window.UpdateLayout();
                 var selection = (System.Windows.Controls.ContentPresenter)combo.Template.FindName("Selection", combo);
                 Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
