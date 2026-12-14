@@ -75,6 +75,22 @@ internal static class Program
                 combo.ApplyTemplate(); expander.ApplyTemplate(); scroll.ApplyTemplate(); knob.ApplyTemplate();
                 Check(Equals(combo.Foreground, app.Resources["Ink"]), "ComboBox theme foreground");
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
+                var item = new System.Windows.Controls.ComboBoxItem { Content = "Selection layout regression", Style = combo.ItemContainerStyle };
+                panel.Children.Add(item);
+                try
+                {
+                    window.UpdateLayout();
+                    item.ApplyTemplate();
+                    var itemBorder = (System.Windows.Controls.Border)item.Template.FindName("ItemBorder", item);
+                    Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Unselected dropdown reserves indicator space");
+                    item.IsSelected = true;
+                    window.UpdateLayout();
+                    Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Selected dropdown preserves indicator space");
+                    Check(Equals(itemBorder.BorderBrush, app.Resources["Accent"]), "Selected dropdown indicator follows accent");
+                    item.IsSelected = false;
+                    Check(Equals(itemBorder.BorderBrush, System.Windows.Media.Brushes.Transparent), "Unselected dropdown indicator is transparent");
+                }
+                finally { panel.Children.Remove(item); }
                 Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
                 Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
                 var dropToggle = (System.Windows.Controls.Primitives.ToggleButton)combo.Template.FindName("DropToggle", combo);
