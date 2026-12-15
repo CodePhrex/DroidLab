@@ -75,6 +75,7 @@ internal static class Program
                 combo.ApplyTemplate(); expander.ApplyTemplate(); scroll.ApplyTemplate(); knob.ApplyTemplate();
                 Check(Equals(combo.Foreground, app.Resources["Ink"]), "ComboBox theme foreground");
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
+                Check(combo.BorderThickness == new Thickness(1), "ComboBox default focus border thickness");
                 var item = new System.Windows.Controls.ComboBoxItem { Content = "Selection layout regression", Style = combo.ItemContainerStyle };
                 panel.Children.Add(item);
                 try
