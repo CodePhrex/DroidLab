@@ -23,6 +23,8 @@
   <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
   <Setter Property="Padding" Value="9,6"/>
   <Setter Property="MinHeight" Value="32"/>
+  <Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
   <Setter Property="BorderThickness" Value="1"/>
   <Setter Property="ItemContainerStyle"><Setter.Value><Style TargetType="ComboBoxItem">
     <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
@@ -46,7 +48,7 @@
           </Border>
         </ControlTemplate></ToggleButton.Template>
       </ToggleButton>
-      <ContentPresenter x:Name="Selection" TextElement.Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Margin="10,5,30,5" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
+      <ContentPresenter x:Name="Selection" TextElement.Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Margin="10,5,30,5" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
       <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="4,2,30,2" Style="{StaticResource DroidLabTextInput}" IsReadOnly="{TemplateBinding IsReadOnly}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
       <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
         <Border x:Name="DropDownSurface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
