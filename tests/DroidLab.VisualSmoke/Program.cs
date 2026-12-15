@@ -84,6 +84,12 @@ internal static class Program
                     item.ApplyTemplate();
                     var itemBorder = (System.Windows.Controls.Border)item.Template.FindName("ItemBorder", item);
                     Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Unselected dropdown reserves indicator space");
+                    item.HorizontalContentAlignment = HorizontalAlignment.Right;
+                    item.VerticalContentAlignment = VerticalAlignment.Center;
+                    window.UpdateLayout();
+                    var itemPresenter = itemBorder.Child as System.Windows.Controls.ContentPresenter
+                        ?? throw new Exception("Missing dropdown item presenter");
+                    Check(itemPresenter.HorizontalAlignment == item.HorizontalContentAlignment && itemPresenter.VerticalAlignment == item.VerticalContentAlignment, "Dropdown item honors content alignment");
                     item.IsSelected = true;
                     window.UpdateLayout();
                     Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Selected dropdown preserves indicator space");
