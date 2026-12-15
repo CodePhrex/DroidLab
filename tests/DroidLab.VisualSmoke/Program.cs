@@ -151,6 +151,7 @@ internal static class Program
                 var selection = (System.Windows.Controls.ContentPresenter)combo.Template.FindName("Selection", combo);
                 Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(selection.ContentStringFormat == combo.SelectionBoxItemStringFormat, "Rendered dropdown preserves selection string format");
+                Check(selection.HorizontalAlignment == combo.HorizontalContentAlignment && selection.VerticalAlignment == combo.VerticalContentAlignment, "Rendered dropdown preserves selection alignment");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
                 var header = expander.Template.FindName("HeaderSite", expander) as System.Windows.Controls.Primitives.ToggleButton
                     ?? throw new Exception("Missing themed Expander header");
