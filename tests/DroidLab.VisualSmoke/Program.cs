@@ -99,6 +99,17 @@ internal static class Program
                 }
                 finally { panel.Children.Remove(item); }
                 Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
+                var dropScroll = combo.Template.FindName("DropDownScroll", combo) as System.Windows.Controls.ScrollViewer
+                    ?? throw new Exception("Missing dropdown scroll viewer");
+                Check(dropScroll.CanContentScroll && dropScroll.VerticalScrollBarVisibility == System.Windows.Controls.ScrollBarVisibility.Auto, "Dropdown default scroll policy");
+                System.Windows.Controls.ScrollViewer.SetCanContentScroll(combo, false);
+                System.Windows.Controls.ScrollViewer.SetHorizontalScrollBarVisibility(combo, System.Windows.Controls.ScrollBarVisibility.Disabled);
+                window.UpdateLayout();
+                Check(!dropScroll.CanContentScroll && dropScroll.HorizontalScrollBarVisibility == System.Windows.Controls.ScrollBarVisibility.Disabled, "Dropdown honors owner scroll policy");
+                combo.ClearValue(System.Windows.Controls.ScrollViewer.CanContentScrollProperty);
+                combo.ClearValue(System.Windows.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty);
+                window.UpdateLayout();
+                Check(dropScroll.CanContentScroll && dropScroll.HorizontalScrollBarVisibility == System.Windows.Controls.ScrollBarVisibility.Auto, "Dropdown restores scroll policy");
                 Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
                 var dropToggle = (System.Windows.Controls.Primitives.ToggleButton)combo.Template.FindName("DropToggle", combo);
                 dropToggle.ApplyTemplate();
