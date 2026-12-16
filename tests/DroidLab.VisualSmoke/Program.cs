@@ -75,7 +75,41 @@ internal static class Program
                 combo.ApplyTemplate(); expander.ApplyTemplate(); scroll.ApplyTemplate(); knob.ApplyTemplate();
                 Check(Equals(combo.Foreground, app.Resources["Ink"]), "ComboBox theme foreground");
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
+                Check(combo.BorderThickness == new Thickness(1), "ComboBox default focus border thickness");
+                var item = new System.Windows.Controls.ComboBoxItem { Content = "Selection layout regression", Style = combo.ItemContainerStyle };
+                panel.Children.Add(item);
+                try
+                {
+                    window.UpdateLayout();
+                    item.ApplyTemplate();
+                    var itemBorder = (System.Windows.Controls.Border)item.Template.FindName("ItemBorder", item);
+                    Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Unselected dropdown reserves indicator space");
+                    item.HorizontalContentAlignment = HorizontalAlignment.Right;
+                    item.VerticalContentAlignment = VerticalAlignment.Center;
+                    window.UpdateLayout();
+                    var itemPresenter = itemBorder.Child as System.Windows.Controls.ContentPresenter
+                        ?? throw new Exception("Missing dropdown item presenter");
+                    Check(itemPresenter.HorizontalAlignment == item.HorizontalContentAlignment && itemPresenter.VerticalAlignment == item.VerticalContentAlignment, "Dropdown item honors content alignment");
+                    item.IsSelected = true;
+                    window.UpdateLayout();
+                    Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Selected dropdown preserves indicator space");
+                    Check(Equals(itemBorder.BorderBrush, app.Resources["Accent"]), "Selected dropdown indicator follows accent");
+                    item.IsSelected = false;
+                    Check(Equals(itemBorder.BorderBrush, System.Windows.Media.Brushes.Transparent), "Unselected dropdown indicator is transparent");
+                }
+                finally { panel.Children.Remove(item); }
                 Check(combo.Template.FindName("PART_Popup", combo) is System.Windows.Controls.Primitives.Popup, "Custom dropdown popup");
+                var dropScroll = combo.Template.FindName("DropDownScroll", combo) as System.Windows.Controls.ScrollViewer
+                    ?? throw new Exception("Missing dropdown scroll viewer");
+                Check(dropScroll.CanContentScroll && dropScroll.VerticalScrollBarVisibility == System.Windows.Controls.ScrollBarVisibility.Auto, "Dropdown default scroll policy");
+                System.Windows.Controls.ScrollViewer.SetCanContentScroll(combo, false);
+                System.Windows.Controls.ScrollViewer.SetHorizontalScrollBarVisibility(combo, System.Windows.Controls.ScrollBarVisibility.Disabled);
+                window.UpdateLayout();
+                Check(!dropScroll.CanContentScroll && dropScroll.HorizontalScrollBarVisibility == System.Windows.Controls.ScrollBarVisibility.Disabled, "Dropdown honors owner scroll policy");
+                combo.ClearValue(System.Windows.Controls.ScrollViewer.CanContentScrollProperty);
+                combo.ClearValue(System.Windows.Controls.ScrollViewer.HorizontalScrollBarVisibilityProperty);
+                window.UpdateLayout();
+                Check(dropScroll.CanContentScroll && dropScroll.HorizontalScrollBarVisibility == System.Windows.Controls.ScrollBarVisibility.Auto, "Dropdown restores scroll policy");
                 Check(combo.Template.FindName("DropToggle", combo) is System.Windows.Controls.Primitives.ToggleButton, "Custom dropdown toggle");
                 var dropToggle = (System.Windows.Controls.Primitives.ToggleButton)combo.Template.FindName("DropToggle", combo);
                 dropToggle.ApplyTemplate();
@@ -104,8 +138,37 @@ internal static class Program
                 combo.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
                 window.UpdateLayout();
                 Check(Equals(popupSurface.Background, combo.Background) && Equals(popupSurface.BorderBrush, combo.BorderBrush), "Popup restores owner theme");
+                var arrow = dropSurface.Child as System.Windows.Shapes.Path
+                    ?? throw new Exception("Missing dropdown chevron");
+                Check(Equals(arrow.Stroke, combo.Foreground) && dropSurface.BorderThickness == combo.BorderThickness,
+                    "Dropdown toggle follows owner foreground and thickness");
+                var customInk = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Gold);
+                combo.Foreground = customInk;
+                combo.BorderThickness = new Thickness(3);
+                combo.IsEditable = true;
+                window.UpdateLayout();
+                var editor = combo.Template.FindName("PART_EditableTextBox", combo) as System.Windows.Controls.TextBox
+                    ?? throw new Exception("Missing editable dropdown input");
+                Check(Equals(arrow.Stroke, customInk) && dropSurface.BorderThickness == new Thickness(3),
+                    "Dropdown toggle honors owner overrides");
+                Check(Equals(editor.Foreground, customInk) && Equals(editor.CaretBrush, customInk)
+                    && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
+                Check(editor.Visibility == Visibility.Visible, "Editable dropdown input is visible");
+                Check(Equals(editor.BorderBrush, combo.BorderBrush) && editor.BorderThickness == combo.BorderThickness, "Editable dropdown border follows owner");
+                Check(popupSurface.BorderThickness == combo.BorderThickness, "Popup thickness follows owner override");
+                combo.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
+                combo.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
+                window.UpdateLayout();
+                Check(Equals(arrow.Stroke, combo.Foreground) && dropSurface.BorderThickness == combo.BorderThickness
+                    && Equals(editor.Foreground, combo.Foreground) && Equals(editor.CaretBrush, combo.Foreground)
+                    && editor.BorderThickness == combo.BorderThickness && popupSurface.BorderThickness == combo.BorderThickness,
+                    "Dropdown toggle and editor restore owner theme");
+                combo.IsEditable = false;
+                window.UpdateLayout();
                 var selection = (System.Windows.Controls.ContentPresenter)combo.Template.FindName("Selection", combo);
                 Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
+                Check(selection.ContentStringFormat == combo.SelectionBoxItemStringFormat, "Rendered dropdown preserves selection string format");
+                Check(selection.HorizontalAlignment == combo.HorizontalContentAlignment && selection.VerticalAlignment == combo.VerticalContentAlignment, "Rendered dropdown preserves selection alignment");
                 Check(Equals(expander.Foreground, app.Resources["Ink"]), "Expander theme foreground");
                 var header = expander.Template.FindName("HeaderSite", expander) as System.Windows.Controls.Primitives.ToggleButton
                     ?? throw new Exception("Missing themed Expander header");

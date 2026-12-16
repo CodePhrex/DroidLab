@@ -38,3 +38,11 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 ## Evidence update — 2026-12-10
 - UI-03: PR #75 merged into main at `4bfe9ad183769828ad45cad82336a2319511661b`; exact-head Windows CI #162 ([run](https://github.com/CodePhrex/DroidLab/actions/runs/48548524282)) passed, including Expander and horizontal scrollbar runtime regression. [Release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/48548524282/artifacts/16408206412) metadata verified unexpired.
 - PR #76 proposes rendered dropdown background binding and runtime override/restoration coverage; fresh CI required. Issue #54 remains open; no new Windows screenshots or owner acceptance. Sprint 29 remains gated.
+
+## Evidence update — 2026-12-15
+- UI-03: PR #78 exact-head Windows CI #178 ([run](https://github.com/CodePhrex/DroidLab/actions/runs/49490150029)) passed for `7e2efa22a78421d7f60a7f488b8bfce8c2597ce0`, including WPF smoke checks and installer smoke test. [Release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/49490150029/artifacts/16854808066) metadata verified unexpired.
+- Subsequent selection string-format binding and regression assertion (`7b93c5ae89917410a872c538d07f6c8e58cb900a`, `8bbbcb2d1195ec53708e102d6ed9a10703b23d99`) require fresh exact-head CI. Branch protection read denied; merge not performed. Issue #54, actual Windows screenshots and owner acceptance remain outstanding. Sprint 29 remains gated.
+
+- 2026-12-15: exact-head Windows CI #183 passed for `86eff9c364c941e06f9116d3043110a8046f4ada` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/49653408169)); installer and standalone artifact metadata verified. Subsequent item alignment fix and regression (`a60ad686`, `b42d5bc8`) require fresh CI. Main protection detail read returned 403; no merge or visual acceptance.
+
+- 2026-12-16: Windows CI #186 passed for `60e55e983fc1184b032b48391876cec16dc95efb` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/49666316035)). Popup scroll policy and theme regression commits `a8c5ced8`, `fd255f7f` require fresh exact-head CI. Visual acceptance remains withheld; no new screenshots.
