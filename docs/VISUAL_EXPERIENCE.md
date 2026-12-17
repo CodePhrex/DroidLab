@@ -50,3 +50,5 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 ## Evidence update — 2026-12-17
 - PR #79 merged at `79257aab952d0ebcf0162c54be77dfacb53a3a2f`; main [Windows CI #192](https://github.com/CodePhrex/DroidLab/actions/runs/49994448962) passed. [Release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/49994448962/artifacts/17089175372) metadata verified unexpired.
 - Editable dropdown padding binding and runtime regression proposed on this branch; fresh CI required. Issue #54 remains open; screenshots and owner acceptance outstanding. Sprint 29 remains gated.
+
+- 2026-12-17: PR #80 merged at `8bf3cb0cf3b1d616574ff684c9d1587b776c7e39`; main CI #194 passed. PR #81 CI #195 passed for `1b40b4e99a2f484a0462bf50371456a46c904345` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50065762644)); artifacts verified unexpired. Subsequent Expander detail foreground binding and theme regression (`632eb6ff`, `66a54167`) require fresh exact-head CI. Protection read returned 403; no merge. Issue #54 and visual acceptance remain outstanding.
