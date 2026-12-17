@@ -202,6 +202,14 @@ internal static class Program
                     app.Resources["Ink"]), "Expander header content follows live theme");
                 Check(headerContent.Content?.ToString() == sectionName, "Expander header content follows live label");
                 var details = (System.Windows.Controls.ContentPresenter)expander.Template.FindName("ExpandSite", expander);
+                expander.HorizontalContentAlignment = HorizontalAlignment.Right;
+                expander.VerticalContentAlignment = VerticalAlignment.Bottom;
+                window.UpdateLayout();
+                Check(details.HorizontalAlignment == HorizontalAlignment.Right && details.VerticalAlignment == VerticalAlignment.Bottom, "Expander content honors owner alignment");
+                expander.ClearValue(System.Windows.Controls.Control.HorizontalContentAlignmentProperty);
+                expander.ClearValue(System.Windows.Controls.Control.VerticalContentAlignmentProperty);
+                window.UpdateLayout();
+                Check(details.HorizontalAlignment == expander.HorizontalContentAlignment && details.VerticalAlignment == expander.VerticalContentAlignment, "Expander content restores default alignment");
                 expander.IsExpanded = true;
                 window.UpdateLayout();
                 Check(header.IsChecked == true && details.Visibility == Visibility.Visible, "Expander opens");
