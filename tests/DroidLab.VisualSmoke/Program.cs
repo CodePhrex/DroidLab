@@ -202,6 +202,13 @@ internal static class Program
                     app.Resources["Ink"]), "Expander header content follows live theme");
                 Check(headerContent.Content?.ToString() == sectionName, "Expander header content follows live label");
                 var details = (System.Windows.Controls.ContentPresenter)expander.Template.FindName("ExpandSite", expander);
+                Check(Equals(details.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Expander details follow live theme");
+                expander.Foreground = System.Windows.Media.Brushes.Coral;
+                window.UpdateLayout();
+                Check(Equals(details.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), expander.Foreground), "Expander details honor owner foreground");
+                expander.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
+                window.UpdateLayout();
+                Check(Equals(details.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Expander details restore theme foreground");
                 expander.HorizontalContentAlignment = HorizontalAlignment.Right;
                 expander.VerticalContentAlignment = VerticalAlignment.Bottom;
                 window.UpdateLayout();
