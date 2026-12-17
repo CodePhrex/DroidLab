@@ -154,6 +154,13 @@ internal static class Program
                 Check(Equals(editor.Foreground, customInk) && Equals(editor.CaretBrush, customInk)
                     && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
                 Check(editor.Visibility == Visibility.Visible, "Editable dropdown input is visible");
+                Check(editor.Padding == combo.Padding, "Editable dropdown follows default padding");
+                combo.Padding = new Thickness(4, 3, 8, 2);
+                window.UpdateLayout();
+                Check(editor.Padding == combo.Padding, "Editable dropdown honors owner padding");
+                combo.ClearValue(System.Windows.Controls.Control.PaddingProperty);
+                window.UpdateLayout();
+                Check(editor.Padding == combo.Padding, "Editable dropdown restores default padding");
                 Check(Equals(editor.BorderBrush, combo.BorderBrush) && editor.BorderThickness == combo.BorderThickness, "Editable dropdown border follows owner");
                 Check(popupSurface.BorderThickness == combo.BorderThickness, "Popup thickness follows owner override");
                 combo.ClearValue(System.Windows.Controls.Control.ForegroundProperty);

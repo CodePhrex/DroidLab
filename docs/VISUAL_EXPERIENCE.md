@@ -46,3 +46,7 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 - 2026-12-15: exact-head Windows CI #183 passed for `86eff9c364c941e06f9116d3043110a8046f4ada` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/49653408169)); installer and standalone artifact metadata verified. Subsequent item alignment fix and regression (`a60ad686`, `b42d5bc8`) require fresh CI. Main protection detail read returned 403; no merge or visual acceptance.
 
 - 2026-12-16: Windows CI #186 passed for `60e55e983fc1184b032b48391876cec16dc95efb` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/49666316035)). Popup scroll policy and theme regression commits `a8c5ced8`, `fd255f7f` require fresh exact-head CI. Visual acceptance remains withheld; no new screenshots.
+
+## Evidence update — 2026-12-17
+- PR #79 merged at `79257aab952d0ebcf0162c54be77dfacb53a3a2f`; main [Windows CI #192](https://github.com/CodePhrex/DroidLab/actions/runs/49994448962) passed. [Release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/49994448962/artifacts/17089175372) metadata verified unexpired.
+- Editable dropdown padding binding and runtime regression proposed on this branch; fresh CI required. Issue #54 remains open; screenshots and owner acceptance outstanding. Sprint 29 remains gated.
