@@ -100,7 +100,7 @@
                             </ToggleButton.Template>
                             <ContentPresenter ContentSource="Header" TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Expander}}"/>
                         </ToggleButton>
-                        <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" TextElement.Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </DockPanel>
                 </Border>
                 <ControlTemplate.Triggers>
