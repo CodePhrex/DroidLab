@@ -88,3 +88,5 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 ## Evidence update — 2026-12-18 17:43 ET
 - PR #82 prior head `ea6a73abd22107e632db602e0ba3cff27bd07c80`: Windows CI [#222](https://github.com/CodePhrex/DroidLab/actions/runs/50351801802) successful.
 - Editable dropdown clipping added in `6f0856da7037725a1f1036ca8b35cea3b0b58d22`; runtime property assertion in `3216dc22ef5cd9afb45657cd0ab5ab7bc77b4114`. Fresh exact-head CI pending verification. Branch protection read returned 403; no merge. Actual screenshots and owner acceptance outstanding.
+
+- 2026-12-18: exact-head Windows CI #224 passed for `7c6b1d2b383ba79c19bfc8734638cf104f08fe8f` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50404204035)); release and standalone artifact metadata verified. Editable dropdown selection theme brushes and regression (`4100178`, `8642fc3`) require fresh CI. Branch protection read returned 403; no merge, screenshots or visual acceptance.
