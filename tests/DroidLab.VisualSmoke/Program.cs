@@ -155,6 +155,7 @@ internal static class Program
                     && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
                 Check(editor.Visibility == Visibility.Visible, "Editable dropdown input is visible");
                 Check(editor.ClipToBounds, "Editable dropdown rendering is clipped to editor bounds");
+                Check(Equals(editor.SelectionBrush, app.Resources["Accent"]) && Equals(editor.SelectionTextBrush, app.Resources["AccentInk"]), "Editable dropdown selection follows theme");
                 Check(editor.Padding == combo.Padding, "Editable dropdown follows default padding");
                 Check(editor.HorizontalContentAlignment == combo.HorizontalContentAlignment && editor.VerticalContentAlignment == combo.VerticalContentAlignment, "Editable dropdown follows default alignment");
                 combo.HorizontalContentAlignment = HorizontalAlignment.Right;
