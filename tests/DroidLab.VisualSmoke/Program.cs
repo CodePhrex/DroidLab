@@ -176,6 +176,8 @@ internal static class Program
                 Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(selection.ContentStringFormat == combo.SelectionBoxItemStringFormat, "Rendered dropdown preserves selection string format");
                 Check(selection.Margin == combo.Padding, "Dropdown selection follows default padding");
+                var selectionSurface = combo.Template.FindName("SelectionSurface", combo) as System.Windows.Controls.Border;
+                Check(selectionSurface != null && selectionSurface.ClipToBounds, "Dropdown selection is clipped before arrow area");
                 combo.Padding = new Thickness(4, 3, 8, 2);
                 window.UpdateLayout();
                 Check(selection.Margin == combo.Padding, "Dropdown selection honors owner padding");
