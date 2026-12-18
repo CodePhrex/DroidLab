@@ -237,6 +237,15 @@ internal static class Program
                 Check(Equals(scrollTrack.Thumb.Background, app.Resources["Edge"]), "ScrollBar thumb follows theme");
                 var grip = scrollTrack.Thumb.Template.FindName("Grip", scrollTrack.Thumb) as System.Windows.Controls.Border;
                 Check(grip != null && Equals(grip.Background, app.Resources["Edge"]), "Rendered scrollbar grip follows theme");
+                var verticalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
+                scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
+                scroll.BorderThickness = new Thickness(1);
+                window.UpdateLayout();
+                Check(Equals(verticalSurface.BorderBrush, scroll.BorderBrush) && verticalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar vertical surface honors border overrides");
+                scroll.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
+                scroll.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
+                window.UpdateLayout();
+                Check(Equals(verticalSurface.BorderBrush, scroll.BorderBrush) && verticalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar vertical surface restores border defaults");
                 // Exercise the horizontal template as well as the vertical one.
                 scroll.Orientation = System.Windows.Controls.Orientation.Horizontal;
                 scroll.Height = 14;
@@ -249,6 +258,15 @@ internal static class Program
                 horizontalTrack.Thumb.ApplyTemplate();
                 var horizontalGrip = horizontalTrack.Thumb.Template.FindName("Grip", horizontalTrack.Thumb) as System.Windows.Controls.Border;
                 Check(horizontalGrip != null && Equals(horizontalGrip.Background, app.Resources["Edge"]), "Horizontal scrollbar grip follows theme");
+                var horizontalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
+                scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
+                scroll.BorderThickness = new Thickness(1);
+                window.UpdateLayout();
+                Check(Equals(horizontalSurface.BorderBrush, scroll.BorderBrush) && horizontalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar horizontal surface honors border overrides");
+                scroll.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
+                scroll.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
+                window.UpdateLayout();
+                Check(Equals(horizontalSurface.BorderBrush, scroll.BorderBrush) && horizontalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar horizontal surface restores border defaults");
                 scroll.Orientation = System.Windows.Controls.Orientation.Vertical;
                 scroll.ClearValue(FrameworkElement.WidthProperty);
                 scroll.Height = 100;
