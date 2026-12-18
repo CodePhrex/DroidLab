@@ -83,3 +83,8 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 ## Evidence update — 2026-12-18 12:39 ET
 - PR #82 exact-head Windows CI #219 passed all 18 steps for `784e4cb5e6dc266e17488f02bfa27c5a11839484` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50330081056)); both artifact metadata records verified unexpired.
 - Editable dropdown alignment bindings (`88308fe7`) and runtime override/restoration assertions (`4cc58ddc`) require fresh exact-head CI. Protection read returned 403; remote workstation offline. Issue #54 remains open; no screenshots, scores or visual acceptance. Sprint 29 gated.
+
+
+## Evidence update — 2026-12-18 17:43 ET
+- PR #82 prior head `ea6a73abd22107e632db602e0ba3cff27bd07c80`: Windows CI [#222](https://github.com/CodePhrex/DroidLab/actions/runs/50351801802) successful.
+- Editable dropdown clipping added in `6f0856da7037725a1f1036ca8b35cea3b0b58d22`; runtime property assertion in `3216dc22ef5cd9afb45657cd0ab5ab7bc77b4114`. Fresh exact-head CI pending verification. Branch protection read returned 403; no merge. Actual screenshots and owner acceptance outstanding.
