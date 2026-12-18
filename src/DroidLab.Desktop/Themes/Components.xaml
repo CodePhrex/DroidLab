@@ -98,9 +98,9 @@
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </ToggleButton.Template>
-                            <ContentPresenter ContentSource="Header" TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Expander}}"/>
+                            <ContentPresenter ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" ContentStringFormat="{TemplateBinding HeaderStringFormat}" RecognizesAccessKey="True" TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Expander}}"/>
                         </ToggleButton>
-                        <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" Margin="{TemplateBinding Padding}"/>
+                        <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" TextElement.Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </DockPanel>
                 </Border>
                 <ControlTemplate.Triggers>
@@ -133,7 +133,7 @@
   <Setter Property="Width" Value="14"/>
   <Setter Property="MinWidth" Value="14"/>
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
-    <Border Background="{TemplateBinding Background}">
+    <Border x:Name="ScrollSurface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
       <Track x:Name="PART_Track" IsDirectionReversed="True" Orientation="{TemplateBinding Orientation}">
         <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource DroidLabScrollPage}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
         <Track.Thumb><Thumb Style="{StaticResource DroidLabScrollThumb}" MinHeight="18"/></Track.Thumb>
@@ -145,7 +145,7 @@
     <Trigger Property="Orientation" Value="Horizontal">
       <Setter Property="Width" Value="Auto"/><Setter Property="MinWidth" Value="0"/><Setter Property="Height" Value="14"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
-        <Border Background="{TemplateBinding Background}">
+        <Border x:Name="ScrollSurface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
           <Track x:Name="PART_Track" Orientation="Horizontal">
             <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource DroidLabScrollPage}" Command="ScrollBar.PageLeftCommand"/></Track.DecreaseRepeatButton>
             <Track.Thumb><Thumb Style="{StaticResource DroidLabScrollThumb}" MinWidth="18"/></Track.Thumb>
