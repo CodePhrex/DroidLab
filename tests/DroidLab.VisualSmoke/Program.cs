@@ -247,6 +247,7 @@ internal static class Program
                 window.UpdateLayout();
                 Check(Equals(verticalSurface.BorderBrush, scroll.BorderBrush) && verticalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar vertical surface restores border defaults");
                 Check(Equals(verticalSurface.BorderBrush, app.Resources["Edge"]), "Scrollbar vertical border follows live theme");
+                Check(verticalSurface.BorderThickness == new Thickness(1), "Scrollbar vertical default border is visible");
                 // Exercise the horizontal template as well as the vertical one.
                 scroll.Orientation = System.Windows.Controls.Orientation.Horizontal;
                 scroll.Height = 14;
@@ -269,6 +270,7 @@ internal static class Program
                 window.UpdateLayout();
                 Check(Equals(horizontalSurface.BorderBrush, scroll.BorderBrush) && horizontalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar horizontal surface restores border defaults");
                 Check(Equals(horizontalSurface.BorderBrush, app.Resources["Edge"]), "Scrollbar horizontal border follows live theme");
+                Check(horizontalSurface.BorderThickness == new Thickness(1), "Scrollbar horizontal default border is visible");
                 scroll.Orientation = System.Windows.Controls.Orientation.Vertical;
                 scroll.ClearValue(FrameworkElement.WidthProperty);
                 scroll.Height = 100;
