@@ -178,6 +178,13 @@ internal static class Program
                 Check(selection.Margin == combo.Padding, "Dropdown selection follows default padding");
                 var selectionSurface = combo.Template.FindName("SelectionSurface", combo) as System.Windows.Controls.Border;
                 Check(selectionSurface != null && selectionSurface.ClipToBounds, "Dropdown selection is clipped before arrow area");
+                Check(selectionSurface!.Visibility == Visibility.Visible, "Selection surface visible in noneditable mode");
+                combo.IsEditable = true;
+                window.UpdateLayout();
+                Check(selectionSurface.Visibility == Visibility.Collapsed && editor.Visibility == Visibility.Visible, "Editable mode hides selection surface and shows editor");
+                combo.IsEditable = false;
+                window.UpdateLayout();
+                Check(selectionSurface.Visibility == Visibility.Visible && editor.Visibility == Visibility.Collapsed, "Noneditable mode restores selection surface");
                 combo.Padding = new Thickness(4, 3, 8, 2);
                 window.UpdateLayout();
                 Check(selection.Margin == combo.Padding, "Dropdown selection honors owner padding");
