@@ -79,3 +79,7 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 - PR #82: Windows CI #217 passed for `b3ab9a27d4430991c7cb253f1be235a69460db53`; windows-build succeeded, 18 steps listed. Both artifacts unexpired at inspection.
 - Editable ComboBox now collapses the full selection surface; runtime mode-switch assertions added. New exact-head CI pending verification.
 - Main is protected; protection API returned HTTP 403. No merge or visual acceptance. Windows workstation offline; screenshots outstanding.
+
+## Evidence update — 2026-12-18 12:39 ET
+- PR #82 exact-head Windows CI #219 passed all 18 steps for `784e4cb5e6dc266e17488f02bfa27c5a11839484` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50330081056)); both artifact metadata records verified unexpired.
+- Editable dropdown alignment bindings (`88308fe7`) and runtime override/restoration assertions (`4cc58ddc`) require fresh exact-head CI. Protection read returned 403; remote workstation offline. Issue #54 remains open; no screenshots, scores or visual acceptance. Sprint 29 gated.
