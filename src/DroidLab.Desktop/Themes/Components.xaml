@@ -93,6 +93,7 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chevron" Property="Text" Value="&#x25BE;"/></Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource Edge}"/></Trigger>
                                         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="HeaderBorder" Property="BorderBrush" Value="{DynamicResource Ink}"/></Trigger>
                                         <Trigger Property="IsEnabled" Value="False"><Setter TargetName="HeaderBorder" Property="Opacity" Value="0.55"/></Trigger>
                                     </ControlTemplate.Triggers>
