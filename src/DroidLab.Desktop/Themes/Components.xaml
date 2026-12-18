@@ -119,7 +119,7 @@
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
 </Style>
 <Style x:Key="DroidLabScrollThumb" TargetType="Thumb">
-  <Setter Property="Background" Value="{DynamicResource Edge}"/>
+  <Setter Property="Background" Value="{DynamicResource Ink}"/>
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
     <Border x:Name="Grip" Background="{TemplateBinding Background}" CornerRadius="4" Margin="2"/>
     <ControlTemplate.Triggers>
