@@ -59,3 +59,5 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 ## Evidence update — 2026-12-17 (20:36 ET)
 - PR #81 Windows CI #200 passed for `0a8fe6f5d5e44441880675476b1daecc77f2b256` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50185970019)); artifact metadata verified unexpired. Scrollbar surface border bindings in both orientations (`a3ef5878c1fd52daf8b860b2d4349a4daffc1605`) and runtime override/restoration assertions (`493a16f05f3691ffddc5c8235d2191c8f89a69ff`) require fresh exact-head CI. Issue #54 remains open; no screenshot or acceptance score established. Sprint 29 remains gated.
+
+- 2026-12-18: main CI #204 passed at `b31b61320bef276154781e652aef916ed0dca88c`. Proposed theme-ink scrollbar grip contrast correction and rendered grip regression assertions; fresh Windows CI and actual screenshots required. Issue #54 remains open; no visual acceptance or scores.
