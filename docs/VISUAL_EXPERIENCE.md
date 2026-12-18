@@ -69,3 +69,7 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 ## Evidence update — 2026-12-18 05:38 ET
 - PR #82 head `7a49a534c842bfb13e3dda1e36c6bf09f2deb531`: [Windows CI #211](https://github.com/CodePhrex/DroidLab/actions/runs/50258694331) passed all 18 steps; [release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/50258694331/artifacts/17209761366) and standalone metadata verified unexpired.
 - Subsequent Expander hover theme feedback and template-contract regression proposed; fresh exact-head CI required. Full branch protection read returned HTTP 403; remote workstation offline. No visual acceptance, screenshots or scores; issue #54 remains open.
+
+## Evidence update — 2026-12-18 07:43 ET
+- PR #82 Windows CI #214 passed all 18 steps for `4408e48db34a300bf95e545b4d793d0982dd4ef3` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50277944342)); both artifact metadata records verified unexpired. Full branch protection read returned HTTP 403; remote workstation offline; no merge.
+- Dropdown selection clipping (`caef090a`) and rendered template regression (`bf93728f`) proposed to prevent long selection text overlapping the arrow. Fresh exact-head Windows CI required. Issue #54 remains open; actual screenshots, scores and owner acceptance outstanding.
