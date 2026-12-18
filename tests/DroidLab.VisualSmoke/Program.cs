@@ -155,6 +155,15 @@ internal static class Program
                     && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
                 Check(editor.Visibility == Visibility.Visible, "Editable dropdown input is visible");
                 Check(editor.Padding == combo.Padding, "Editable dropdown follows default padding");
+                Check(editor.HorizontalContentAlignment == combo.HorizontalContentAlignment && editor.VerticalContentAlignment == combo.VerticalContentAlignment, "Editable dropdown follows default alignment");
+                combo.HorizontalContentAlignment = HorizontalAlignment.Right;
+                combo.VerticalContentAlignment = VerticalAlignment.Bottom;
+                window.UpdateLayout();
+                Check(editor.HorizontalContentAlignment == HorizontalAlignment.Right && editor.VerticalContentAlignment == VerticalAlignment.Bottom, "Editable dropdown honors owner alignment");
+                combo.ClearValue(System.Windows.Controls.Control.HorizontalContentAlignmentProperty);
+                combo.ClearValue(System.Windows.Controls.Control.VerticalContentAlignmentProperty);
+                window.UpdateLayout();
+                Check(editor.HorizontalContentAlignment == combo.HorizontalContentAlignment && editor.VerticalContentAlignment == combo.VerticalContentAlignment, "Editable dropdown restores default alignment");
                 combo.Padding = new Thickness(4, 3, 8, 2);
                 window.UpdateLayout();
                 Check(editor.Padding == combo.Padding, "Editable dropdown honors owner padding");
