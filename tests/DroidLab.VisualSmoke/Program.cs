@@ -70,7 +70,10 @@ internal static class Program
                 var ink = light ? "#172536" : "#F2F6FC";
                 var surface = light ? "#FFFFFF" : "#182433";
                 var edge = light ? "#A8B8C8" : "#344358";
-                foreach (var pair in new[] { ("Ink", ink), ("Surface", surface), ("Edge", edge) })
+                // Deliberately distinct brushes exercise live DynamicResource invalidation.
+                var accent = light ? "#006B55" : "#00E5B0";
+                var accentInk = light ? "#FFFFFF" : "#0B1119";
+                foreach (var pair in new[] { ("Ink", ink), ("Surface", surface), ("Edge", edge), ("Accent", accent), ("AccentInk", accentInk) })
                     app.Resources[pair.Item1] = new System.Windows.Media.SolidColorBrush(
                         (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(pair.Item2));
                 window.UpdateLayout();
