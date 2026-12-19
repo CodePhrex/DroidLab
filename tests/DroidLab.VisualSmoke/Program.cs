@@ -151,6 +151,12 @@ internal static class Program
                     ?? throw new Exception("Missing dropdown chevron");
                 Check(Equals(arrow.Stroke, combo.Foreground) && dropSurface.BorderThickness == combo.BorderThickness,
                     "Dropdown toggle follows owner foreground and thickness");
+                combo.IsDropDownOpen = true;
+                window.UpdateLayout();
+                Check(arrow.RenderTransform is System.Windows.Media.RotateTransform rotation && rotation.Angle == 180, "Open dropdown chevron points up");
+                combo.IsDropDownOpen = false;
+                window.UpdateLayout();
+                Check(arrow.RenderTransform.Value.IsIdentity, "Closed dropdown chevron restores direction");
                 var customInk = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Gold);
                 combo.Foreground = customInk;
                 combo.BorderThickness = new Thickness(3);
