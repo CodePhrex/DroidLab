@@ -59,6 +59,8 @@ internal static class Program
         var scroll = new System.Windows.Controls.Primitives.ScrollBar { Height = 100, Maximum = 100, ViewportSize = 20 };
         var knob = new RotaryKnob { Width = 100, Height = 100 };
         panel.Children.Add(combo); panel.Children.Add(expander); panel.Children.Add(scroll); panel.Children.Add(knob);
+        var input = new System.Windows.Controls.TextBox { Style = (Style)app.FindResource("DroidLabTextInput"), Text = "Selection sample" };
+        panel.Children.Add(input);
         var window = new Window { Content = panel, Width = 320, Height = 420, ShowInTaskbar = false };
         try
         {
@@ -74,6 +76,10 @@ internal static class Program
                 window.UpdateLayout();
                 combo.ApplyTemplate(); expander.ApplyTemplate(); scroll.ApplyTemplate(); knob.ApplyTemplate();
                 Check(Equals(combo.Foreground, app.Resources["Ink"]), "ComboBox theme foreground");
+                input.ApplyTemplate();
+                input.SelectAll();
+                Check(input.SelectionLength == input.Text.Length, "Shared text input supports selection");
+                Check(Equals(input.SelectionBrush, app.Resources["Accent"]) && Equals(input.SelectionTextBrush, app.Resources["AccentInk"]), "Shared text input selection follows theme");
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
                 Check(combo.BorderThickness == new Thickness(1), "ComboBox default focus border thickness");
                 var item = new System.Windows.Controls.ComboBoxItem { Content = "Selection layout regression", Style = combo.ItemContainerStyle };
