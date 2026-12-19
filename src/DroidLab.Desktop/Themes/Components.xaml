@@ -10,6 +10,8 @@
   <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
   <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
   <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+  <Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/>
+  <Setter Property="SelectionTextBrush" Value="{DynamicResource AccentInk}"/>
   <Setter Property="Padding" Value="9,6"/>
   <Setter Property="MinHeight" Value="32"/>
   <Style.Triggers>
@@ -47,12 +49,13 @@
       <ToggleButton x:Name="DropToggle" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
         <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
           <Border Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}" BorderThickness="{Binding BorderThickness, RelativeSource={RelativeSource AncestorType=ComboBox}}" CornerRadius="5">
-            <Path Data="M 0 0 L 5 5 L 10 0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ComboBox}}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+            <Path x:Name="DropChevron" RenderTransformOrigin="0.5,0.5" Data="M 0 0 L 5 5 L 10 0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ComboBox}}" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
           </Border>
+          <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="DropChevron" Property="RenderTransform"><Setter.Value><RotateTransform Angle="180"/></Setter.Value></Setter></Trigger></ControlTemplate.Triggers>
         </ControlTemplate></ToggleButton.Template>
       </ToggleButton>
-      <Border Margin="0,0,30,0" IsHitTestVisible="False"><ContentPresenter x:Name="Selection" TextElement.Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/></Border>
-      <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="4,2,30,2" Style="{StaticResource DroidLabTextInput}" Padding="{TemplateBinding Padding}" IsReadOnly="{TemplateBinding IsReadOnly}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+      <Border x:Name="SelectionSurface" Margin="0,0,30,0" IsHitTestVisible="False" ClipToBounds="True"><ContentPresenter x:Name="Selection" TextElement.Foreground="{TemplateBinding Foreground}" IsHitTestVisible="False" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/></Border>
+      <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" ClipToBounds="True" SelectionBrush="{DynamicResource Accent}" SelectionTextBrush="{DynamicResource AccentInk}" Margin="4,2,30,2" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource DroidLabTextInput}" Padding="{TemplateBinding Padding}" IsReadOnly="{TemplateBinding IsReadOnly}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" CaretBrush="{TemplateBinding Foreground}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
       <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Focusable="False">
         <Border x:Name="DropDownSurface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
           <ScrollViewer x:Name="DropDownScroll" CanContentScroll="{Binding Path=(ScrollViewer.CanContentScroll), RelativeSource={RelativeSource TemplatedParent}}" HorizontalScrollBarVisibility="{Binding Path=(ScrollViewer.HorizontalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}" VerticalScrollBarVisibility="{Binding Path=(ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource TemplatedParent}}"><ItemsPresenter/></ScrollViewer>
@@ -60,7 +63,7 @@
       </Popup>
     </Grid>
     <ControlTemplate.Triggers>
-      <Trigger Property="IsEditable" Value="True"><Setter TargetName="Selection" Property="Visibility" Value="Collapsed"/><Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/></Trigger>
+      <Trigger Property="IsEditable" Value="True"><Setter TargetName="SelectionSurface" Property="Visibility" Value="Collapsed"/><Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/></Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate></Setter.Value></Setter>
   <Style.Triggers>
@@ -93,6 +96,7 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsChecked" Value="True"><Setter TargetName="Chevron" Property="Text" Value="&#x25BE;"/></Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource Edge}"/></Trigger>
                                         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="HeaderBorder" Property="BorderBrush" Value="{DynamicResource Ink}"/></Trigger>
                                         <Trigger Property="IsEnabled" Value="False"><Setter TargetName="HeaderBorder" Property="Opacity" Value="0.55"/></Trigger>
                                     </ControlTemplate.Triggers>
@@ -119,7 +123,7 @@
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
 </Style>
 <Style x:Key="DroidLabScrollThumb" TargetType="Thumb">
-  <Setter Property="Background" Value="{DynamicResource Edge}"/>
+  <Setter Property="Background" Value="{DynamicResource Ink}"/>
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
     <Border x:Name="Grip" Background="{TemplateBinding Background}" CornerRadius="4" Margin="2"/>
     <ControlTemplate.Triggers>
@@ -130,6 +134,8 @@
 </Style>
 <Style TargetType="ScrollBar">
   <Setter Property="Background" Value="{DynamicResource Surface}"/>
+  <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
+  <Setter Property="BorderThickness" Value="1"/>
   <Setter Property="Width" Value="14"/>
   <Setter Property="MinWidth" Value="14"/>
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">

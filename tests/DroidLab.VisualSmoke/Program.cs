@@ -59,6 +59,8 @@ internal static class Program
         var scroll = new System.Windows.Controls.Primitives.ScrollBar { Height = 100, Maximum = 100, ViewportSize = 20 };
         var knob = new RotaryKnob { Width = 100, Height = 100 };
         panel.Children.Add(combo); panel.Children.Add(expander); panel.Children.Add(scroll); panel.Children.Add(knob);
+        var input = new System.Windows.Controls.TextBox { Style = (Style)app.FindResource("DroidLabTextInput"), Text = "Selection sample" };
+        panel.Children.Add(input);
         var window = new Window { Content = panel, Width = 320, Height = 420, ShowInTaskbar = false };
         try
         {
@@ -68,12 +70,19 @@ internal static class Program
                 var ink = light ? "#172536" : "#F2F6FC";
                 var surface = light ? "#FFFFFF" : "#182433";
                 var edge = light ? "#A8B8C8" : "#344358";
-                foreach (var pair in new[] { ("Ink", ink), ("Surface", surface), ("Edge", edge) })
+                // Deliberately distinct brushes exercise live DynamicResource invalidation.
+                var accent = light ? "#006B55" : "#00E5B0";
+                var accentInk = light ? "#FFFFFF" : "#0B1119";
+                foreach (var pair in new[] { ("Ink", ink), ("Surface", surface), ("Edge", edge), ("Accent", accent), ("AccentInk", accentInk) })
                     app.Resources[pair.Item1] = new System.Windows.Media.SolidColorBrush(
                         (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(pair.Item2));
                 window.UpdateLayout();
                 combo.ApplyTemplate(); expander.ApplyTemplate(); scroll.ApplyTemplate(); knob.ApplyTemplate();
                 Check(Equals(combo.Foreground, app.Resources["Ink"]), "ComboBox theme foreground");
+                input.ApplyTemplate();
+                input.SelectAll();
+                Check(input.SelectionLength == input.Text.Length, "Shared text input supports selection");
+                Check(Equals(input.SelectionBrush, app.Resources["Accent"]) && Equals(input.SelectionTextBrush, app.Resources["AccentInk"]), "Shared text input selection follows theme");
                 Check(Equals(combo.Background, app.Resources["Surface"]), "ComboBox theme surface");
                 Check(combo.BorderThickness == new Thickness(1), "ComboBox default focus border thickness");
                 var item = new System.Windows.Controls.ComboBoxItem { Content = "Selection layout regression", Style = combo.ItemContainerStyle };
@@ -142,6 +151,12 @@ internal static class Program
                     ?? throw new Exception("Missing dropdown chevron");
                 Check(Equals(arrow.Stroke, combo.Foreground) && dropSurface.BorderThickness == combo.BorderThickness,
                     "Dropdown toggle follows owner foreground and thickness");
+                combo.IsDropDownOpen = true;
+                window.UpdateLayout();
+                Check(arrow.RenderTransform is System.Windows.Media.RotateTransform rotation && rotation.Angle == 180, "Open dropdown chevron points up");
+                combo.IsDropDownOpen = false;
+                window.UpdateLayout();
+                Check(arrow.RenderTransform.Value.IsIdentity, "Closed dropdown chevron restores direction");
                 var customInk = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Gold);
                 combo.Foreground = customInk;
                 combo.BorderThickness = new Thickness(3);
@@ -154,7 +169,18 @@ internal static class Program
                 Check(Equals(editor.Foreground, customInk) && Equals(editor.CaretBrush, customInk)
                     && Equals(editor.Background, combo.Background), "Editable dropdown honors owner colors");
                 Check(editor.Visibility == Visibility.Visible, "Editable dropdown input is visible");
+                Check(editor.ClipToBounds, "Editable dropdown rendering is clipped to editor bounds");
+                Check(Equals(editor.SelectionBrush, app.Resources["Accent"]) && Equals(editor.SelectionTextBrush, app.Resources["AccentInk"]), "Editable dropdown selection follows theme");
                 Check(editor.Padding == combo.Padding, "Editable dropdown follows default padding");
+                Check(editor.HorizontalContentAlignment == combo.HorizontalContentAlignment && editor.VerticalContentAlignment == combo.VerticalContentAlignment, "Editable dropdown follows default alignment");
+                combo.HorizontalContentAlignment = HorizontalAlignment.Right;
+                combo.VerticalContentAlignment = VerticalAlignment.Bottom;
+                window.UpdateLayout();
+                Check(editor.HorizontalContentAlignment == HorizontalAlignment.Right && editor.VerticalContentAlignment == VerticalAlignment.Bottom, "Editable dropdown honors owner alignment");
+                combo.ClearValue(System.Windows.Controls.Control.HorizontalContentAlignmentProperty);
+                combo.ClearValue(System.Windows.Controls.Control.VerticalContentAlignmentProperty);
+                window.UpdateLayout();
+                Check(editor.HorizontalContentAlignment == combo.HorizontalContentAlignment && editor.VerticalContentAlignment == combo.VerticalContentAlignment, "Editable dropdown restores default alignment");
                 combo.Padding = new Thickness(4, 3, 8, 2);
                 window.UpdateLayout();
                 Check(editor.Padding == combo.Padding, "Editable dropdown honors owner padding");
@@ -176,6 +202,15 @@ internal static class Program
                 Check(Equals(selection.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Rendered dropdown selection follows theme");
                 Check(selection.ContentStringFormat == combo.SelectionBoxItemStringFormat, "Rendered dropdown preserves selection string format");
                 Check(selection.Margin == combo.Padding, "Dropdown selection follows default padding");
+                var selectionSurface = combo.Template.FindName("SelectionSurface", combo) as System.Windows.Controls.Border;
+                Check(selectionSurface != null && selectionSurface.ClipToBounds, "Dropdown selection is clipped before arrow area");
+                Check(selectionSurface!.Visibility == Visibility.Visible, "Selection surface visible in noneditable mode");
+                combo.IsEditable = true;
+                window.UpdateLayout();
+                Check(selectionSurface.Visibility == Visibility.Collapsed && editor.Visibility == Visibility.Visible, "Editable mode hides selection surface and shows editor");
+                combo.IsEditable = false;
+                window.UpdateLayout();
+                Check(selectionSurface.Visibility == Visibility.Visible && editor.Visibility == Visibility.Collapsed, "Noneditable mode restores selection surface");
                 combo.Padding = new Thickness(4, 3, 8, 2);
                 window.UpdateLayout();
                 Check(selection.Margin == combo.Padding, "Dropdown selection honors owner padding");
@@ -187,6 +222,8 @@ internal static class Program
                 var header = expander.Template.FindName("HeaderSite", expander) as System.Windows.Controls.Primitives.ToggleButton
                     ?? throw new Exception("Missing themed Expander header");
                 header.ApplyTemplate();
+                var hoverTrigger = header.Template.Triggers.OfType<System.Windows.Trigger>().Single(t => t.Property == UIElement.IsMouseOverProperty && Equals(t.Value, true));
+                Check(hoverTrigger.Setters.OfType<System.Windows.Setter>().Any(s => s.TargetName == "HeaderBorder" && s.Property == System.Windows.Controls.Border.BackgroundProperty && s.Value is System.Windows.DynamicResourceExtension resource && Equals(resource.ResourceKey, "Edge")), "Expander hover uses semantic theme brush");
                 var sectionName = light ? "Light section" : "Dark section";
                 expander.Header = sectionName;
                 window.UpdateLayout();
@@ -234,9 +271,9 @@ internal static class Program
                 Check(scroll.Template.FindName("PART_Track", scroll) is System.Windows.Controls.Primitives.Track track && track.Thumb != null, "ScrollBar track and thumb");
                 var scrollTrack = (System.Windows.Controls.Primitives.Track)scroll.Template.FindName("PART_Track", scroll);
                 scrollTrack.Thumb.ApplyTemplate();
-                Check(Equals(scrollTrack.Thumb.Background, app.Resources["Edge"]), "ScrollBar thumb follows theme");
+                Check(Equals(scrollTrack.Thumb.Background, app.Resources["Ink"]), "ScrollBar thumb follows theme");
                 var grip = scrollTrack.Thumb.Template.FindName("Grip", scrollTrack.Thumb) as System.Windows.Controls.Border;
-                Check(grip != null && Equals(grip.Background, app.Resources["Edge"]), "Rendered scrollbar grip follows theme");
+                Check(grip != null && Equals(grip.Background, app.Resources["Ink"]), "Rendered scrollbar grip follows theme");
                 var verticalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
@@ -246,6 +283,8 @@ internal static class Program
                 scroll.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
                 window.UpdateLayout();
                 Check(Equals(verticalSurface.BorderBrush, scroll.BorderBrush) && verticalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar vertical surface restores border defaults");
+                Check(Equals(verticalSurface.BorderBrush, app.Resources["Edge"]), "Scrollbar vertical border follows live theme");
+                Check(verticalSurface.BorderThickness == new Thickness(1), "Scrollbar vertical default border is visible");
                 // Exercise the horizontal template as well as the vertical one.
                 scroll.Orientation = System.Windows.Controls.Orientation.Horizontal;
                 scroll.Height = 14;
@@ -257,7 +296,7 @@ internal static class Program
                 Check(horizontalTrack.Orientation == System.Windows.Controls.Orientation.Horizontal, "Horizontal scrollbar orientation");
                 horizontalTrack.Thumb.ApplyTemplate();
                 var horizontalGrip = horizontalTrack.Thumb.Template.FindName("Grip", horizontalTrack.Thumb) as System.Windows.Controls.Border;
-                Check(horizontalGrip != null && Equals(horizontalGrip.Background, app.Resources["Edge"]), "Horizontal scrollbar grip follows theme");
+                Check(horizontalGrip != null && Equals(horizontalGrip.Background, app.Resources["Ink"]), "Horizontal scrollbar grip follows theme");
                 var horizontalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
@@ -267,6 +306,8 @@ internal static class Program
                 scroll.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
                 window.UpdateLayout();
                 Check(Equals(horizontalSurface.BorderBrush, scroll.BorderBrush) && horizontalSurface.BorderThickness == scroll.BorderThickness, "Scrollbar horizontal surface restores border defaults");
+                Check(Equals(horizontalSurface.BorderBrush, app.Resources["Edge"]), "Scrollbar horizontal border follows live theme");
+                Check(horizontalSurface.BorderThickness == new Thickness(1), "Scrollbar horizontal default border is visible");
                 scroll.Orientation = System.Windows.Controls.Orientation.Vertical;
                 scroll.ClearValue(FrameworkElement.WidthProperty);
                 scroll.Height = 100;
