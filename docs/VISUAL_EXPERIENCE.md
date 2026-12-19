@@ -98,3 +98,8 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 - Branch protection GET returned 403; workstation offline. Issue #54 and screenshot/owner acceptance gates remain open. Sprint 29 remains gated.
 
 - 2026-12-18 23:37 ET: PR #82 CI #229 passed for `915922ba60d27b10974c56862c70a061e4178319` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50433490730)); both artifacts unexpired. Regression commit `60e47b675ea2f5e03ade30d0d4d5fb0e5d2f6812` now replaces Accent and AccentInk during live theme switching; fresh exact-head CI required. Protection read denied (403), workstation offline, issue #54 and visual acceptance outstanding. No new screenshot evidence.
+
+
+## Evidence update — 2026-12-19
+- PR #82 exact-head Windows CI #230 passed for `6e7ea0106120b46d5dede542b2a9b9655e0d19a4` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50444374654)). Release candidate and standalone artifact metadata verified unexpired.
+- Dropdown chevron now rotates when open; runtime smoke checks cover open/closed state in the theme loop. Fresh CI required. Branch protection read returned 403; no merge. Issue #54, actual screenshots, reference approvals and owner acceptance remain outstanding. Sprint 29 gated.
