@@ -10,6 +10,8 @@
   <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
   <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
   <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+  <Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/>
+  <Setter Property="SelectionTextBrush" Value="{DynamicResource AccentInk}"/>
   <Setter Property="Padding" Value="9,6"/>
   <Setter Property="MinHeight" Value="32"/>
   <Style.Triggers>
