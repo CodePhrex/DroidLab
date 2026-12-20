@@ -107,6 +107,7 @@ internal static class Program
                     var itemPresenter = itemBorder.Child as System.Windows.Controls.ContentPresenter
                         ?? throw new Exception("Missing dropdown item presenter");
                     Check(itemPresenter.HorizontalAlignment == item.HorizontalContentAlignment && itemPresenter.VerticalAlignment == item.VerticalContentAlignment, "Dropdown item honors content alignment");
+                    Check(itemPresenter.RecognizesAccessKey, "Dropdown item presenter supports access keys");
                     item.IsSelected = true;
                     window.UpdateLayout();
                     Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Selected dropdown preserves indicator space");
