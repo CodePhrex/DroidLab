@@ -294,6 +294,7 @@ internal static class Program
                 var horizontalTrack = scroll.Template.FindName("PART_Track", scroll) as System.Windows.Controls.Primitives.Track
                     ?? throw new Exception("Missing horizontal scrollbar track");
                 Check(horizontalTrack.Orientation == System.Windows.Controls.Orientation.Horizontal, "Horizontal scrollbar orientation");
+                Check(scroll.MinHeight == 14 && scroll.MinWidth == 0, "Horizontal scrollbar minimum hit area follows orientation");
                 horizontalTrack.Thumb.ApplyTemplate();
                 var horizontalGrip = horizontalTrack.Thumb.Template.FindName("Grip", horizontalTrack.Thumb) as System.Windows.Controls.Border;
                 Check(horizontalGrip != null && Equals(horizontalGrip.Background, app.Resources["Ink"]), "Horizontal scrollbar grip follows theme");
@@ -312,6 +313,7 @@ internal static class Program
                 scroll.ClearValue(FrameworkElement.WidthProperty);
                 scroll.Height = 100;
                 window.UpdateLayout();
+                Check(scroll.MinWidth == 14 && scroll.MinHeight == 0, "Vertical scrollbar restores orientation-specific minimum hit area");
                 Check(knob.Template.TargetType == typeof(RotaryKnob) && knob.Template.FindName("PART_Track", knob) == null, "Rotary template survives theme switch");
             }
         }
