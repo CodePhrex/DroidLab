@@ -149,7 +149,7 @@
   </ControlTemplate></Setter.Value></Setter>
   <Style.Triggers>
     <Trigger Property="Orientation" Value="Horizontal">
-      <Setter Property="Width" Value="Auto"/><Setter Property="MinWidth" Value="0"/><Setter Property="Height" Value="14"/>
+      <Setter Property="Width" Value="Auto"/><Setter Property="MinWidth" Value="0"/><Setter Property="Height" Value="14"/><Setter Property="MinHeight" Value="14"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
         <Border x:Name="ScrollSurface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
           <Track x:Name="PART_Track" Orientation="Horizontal">
