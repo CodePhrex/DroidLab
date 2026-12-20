@@ -105,3 +105,5 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 - Dropdown chevron now rotates when open; runtime smoke checks cover open/closed state in the theme loop. Fresh CI required. Branch protection read returned 403; no merge. Issue #54, actual screenshots, reference approvals and owner acceptance remain outstanding. Sprint 29 gated.
 
 - 2026-12-20 (02:44 ET): PR #82 prior head `f9f03fd94173b1d9c9b5f1d0f76c37854b3f1173` passed Windows CI #233 ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50450390523)). Horizontal scrollbar minimum height and orientation regression added (`5c705f88`, `787916a5`); fresh exact-head CI required. Full protection read denied; no merge, screenshots or owner acceptance. Sprint 29 remains gated.
+
+- 2026-12-20 04:39 ET: CI #236 passed for `6450c233490eb4a501a8551059190897f962fa13` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50598022919)); artifacts unexpired. Dropdown item stretch/center defaults and theme regression added (`707881b7`, `163d27b6`); fresh exact-head CI required. Protection read 403; Windows workstation offline. Issue #54 remains open; no visual acceptance or scores.
