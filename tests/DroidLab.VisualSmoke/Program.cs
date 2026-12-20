@@ -96,8 +96,8 @@ internal static class Program
                     Check(Equals(item.Foreground, app.Resources["Ink"]) && Equals(itemBorder.Background, app.Resources["Surface"]), "Dropdown item foreground and surface follow theme");
                     // IsHighlighted is read-only; verify the template's combined state contract without synthesizing input.
                     var combinedState = item.Template.Triggers.OfType<MultiTrigger>().Single(t =>
-                        t.Conditions.Count == 2 && t.Conditions.Cast<Condition>().Any(c => c.Property == System.Windows.Controls.ComboBoxItem.IsHighlightedProperty && Equals(c.Value, true)) &&
-                        t.Conditions.Cast<Condition>().Any(c => c.Property == System.Windows.Controls.ComboBoxItem.IsSelectedProperty && Equals(c.Value, true)));
+                        t.Conditions.Count == 2 && t.Conditions.Cast<System.Windows.Condition>().Any(c => c.Property == System.Windows.Controls.ComboBoxItem.IsHighlightedProperty && Equals(c.Value, true)) &&
+                        t.Conditions.Cast<System.Windows.Condition>().Any(c => c.Property == System.Windows.Controls.ComboBoxItem.IsSelectedProperty && Equals(c.Value, true)));
                     Check(combinedState.Setters.OfType<Setter>().Any(s => s.TargetName == "ItemBorder" && s.Property == System.Windows.Controls.Border.BorderBrushProperty && s.Value is DynamicResourceExtension resource && Equals(resource.ResourceKey, "AccentInk")), "Selected highlighted dropdown indicator uses contrasting theme resource");
                     Check(item.HorizontalContentAlignment == HorizontalAlignment.Stretch && item.VerticalContentAlignment == VerticalAlignment.Center, "Dropdown item default alignment");
                     item.HorizontalContentAlignment = HorizontalAlignment.Right;
