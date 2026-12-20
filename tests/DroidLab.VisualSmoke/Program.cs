@@ -93,6 +93,7 @@ internal static class Program
                     item.ApplyTemplate();
                     var itemBorder = (System.Windows.Controls.Border)item.Template.FindName("ItemBorder", item);
                     Check(itemBorder.BorderThickness == new Thickness(2, 0, 0, 0), "Unselected dropdown reserves indicator space");
+                    Check(Equals(item.Foreground, app.Resources["Ink"]) && Equals(itemBorder.Background, app.Resources["Surface"]), "Dropdown item foreground and surface follow theme");
                     Check(item.HorizontalContentAlignment == HorizontalAlignment.Stretch && item.VerticalContentAlignment == VerticalAlignment.Center, "Dropdown item default alignment");
                     item.HorizontalContentAlignment = HorizontalAlignment.Right;
                     item.VerticalContentAlignment = VerticalAlignment.Center;
