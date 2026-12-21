@@ -129,7 +129,7 @@
 <Style x:Key="DroidLabScrollThumb" TargetType="Thumb">
   <Setter Property="Background" Value="{DynamicResource Ink}"/>
   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
-    <Border x:Name="Grip" Background="{TemplateBinding Background}" CornerRadius="4" Margin="2" MinWidth="4" MinHeight="4"/>
+    <Border x:Name="Grip" Background="{TemplateBinding Background}" CornerRadius="4" SnapsToDevicePixels="True" Margin="2" MinWidth="4" MinHeight="4"/>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}"/></Trigger>
       <Trigger Property="IsDragging" Value="True"><Setter TargetName="Grip" Property="Background" Value="{DynamicResource Accent}"/></Trigger>
