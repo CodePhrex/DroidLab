@@ -59,3 +59,58 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 ## Evidence update — 2026-12-17 (20:36 ET)
 - PR #81 Windows CI #200 passed for `0a8fe6f5d5e44441880675476b1daecc77f2b256` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50185970019)); artifact metadata verified unexpired. Scrollbar surface border bindings in both orientations (`a3ef5878c1fd52daf8b860b2d4349a4daffc1605`) and runtime override/restoration assertions (`493a16f05f3691ffddc5c8235d2191c8f89a69ff`) require fresh exact-head CI. Issue #54 remains open; no screenshot or acceptance score established. Sprint 29 remains gated.
+
+- 2026-12-18: main CI #204 passed at `b31b61320bef276154781e652aef916ed0dca88c`. Proposed theme-ink scrollbar grip contrast correction and rendered grip regression assertions; fresh Windows CI and actual screenshots required. Issue #54 remains open; no visual acceptance or scores.
+
+- 2026-12-18: PR #82 Windows CI #205 passed for `7fea6a0655960891e07089c9de21470de71f7d78` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50233425049)); both artifact metadata records verified. Subsequent semantic scrollbar border brush and theme restoration assertions (`290e830c`, `63ea6b38`) require fresh CI. Full branch protection read denied; no merge or visual acceptance. Issue #54 remains open.
+
+- 2026-12-18: PR #82 Windows CI #208 passed for `9053535a1e7b671cf6eefc5fe165e019e60017f9` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50241260682)); [release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/50241260682/artifacts/17200889471) metadata verified. Full protection read returned 403; remote workstation offline. Subsequent visible default scrollbar border and regression commits `2783afda`, `4352e6f6` require fresh CI. Issue #54 remains open; screenshots and owner acceptance outstanding.
+
+## Evidence update — 2026-12-18 05:38 ET
+- PR #82 head `7a49a534c842bfb13e3dda1e36c6bf09f2deb531`: [Windows CI #211](https://github.com/CodePhrex/DroidLab/actions/runs/50258694331) passed all 18 steps; [release candidate](https://github.com/CodePhrex/DroidLab/actions/runs/50258694331/artifacts/17209761366) and standalone metadata verified unexpired.
+- Subsequent Expander hover theme feedback and template-contract regression proposed; fresh exact-head CI required. Full branch protection read returned HTTP 403; remote workstation offline. No visual acceptance, screenshots or scores; issue #54 remains open.
+
+## Evidence update — 2026-12-18 07:43 ET
+- PR #82 Windows CI #214 passed all 18 steps for `4408e48db34a300bf95e545b4d793d0982dd4ef3` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50277944342)); both artifact metadata records verified unexpired. Full branch protection read returned HTTP 403; remote workstation offline; no merge.
+- Dropdown selection clipping (`caef090a`) and rendered template regression (`bf93728f`) proposed to prevent long selection text overlapping the arrow. Fresh exact-head Windows CI required. Issue #54 remains open; actual screenshots, scores and owner acceptance outstanding.
+
+
+## Evidence update — 2026-12-18 10:44 ET
+- PR #82: Windows CI #217 passed for `b3ab9a27d4430991c7cb253f1be235a69460db53`; windows-build succeeded, 18 steps listed. Both artifacts unexpired at inspection.
+- Editable ComboBox now collapses the full selection surface; runtime mode-switch assertions added. New exact-head CI pending verification.
+- Main is protected; protection API returned HTTP 403. No merge or visual acceptance. Windows workstation offline; screenshots outstanding.
+
+## Evidence update — 2026-12-18 12:39 ET
+- PR #82 exact-head Windows CI #219 passed all 18 steps for `784e4cb5e6dc266e17488f02bfa27c5a11839484` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50330081056)); both artifact metadata records verified unexpired.
+- Editable dropdown alignment bindings (`88308fe7`) and runtime override/restoration assertions (`4cc58ddc`) require fresh exact-head CI. Protection read returned 403; remote workstation offline. Issue #54 remains open; no screenshots, scores or visual acceptance. Sprint 29 gated.
+
+
+## Evidence update — 2026-12-18 17:43 ET
+- PR #82 prior head `ea6a73abd22107e632db602e0ba3cff27bd07c80`: Windows CI [#222](https://github.com/CodePhrex/DroidLab/actions/runs/50351801802) successful.
+- Editable dropdown clipping added in `6f0856da7037725a1f1036ca8b35cea3b0b58d22`; runtime property assertion in `3216dc22ef5cd9afb45657cd0ab5ab7bc77b4114`. Fresh exact-head CI pending verification. Branch protection read returned 403; no merge. Actual screenshots and owner acceptance outstanding.
+
+- 2026-12-18: exact-head Windows CI #224 passed for `7c6b1d2b383ba79c19bfc8734638cf104f08fe8f` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50404204035)); release and standalone artifact metadata verified. Editable dropdown selection theme brushes and regression (`4100178`, `8642fc3`) require fresh CI. Branch protection read returned 403; no merge, screenshots or visual acceptance.
+
+
+## Evidence update — 2026-12-18 21:44 ET
+- PR #82 prior head `72ffbfe` passed Windows CI #226 (18 successful steps); both release candidate and standalone artifact metadata verified unexpired. Main CI #204 passed.
+- Shared text input selection now uses Accent/AccentInk resources (`892d3fc`); runtime selection and resource assertions added (`527df80`). Fresh exact-head CI pending; no visual acceptance claimed.
+- Branch protection GET returned 403; workstation offline. Issue #54 and screenshot/owner acceptance gates remain open. Sprint 29 remains gated.
+
+- 2026-12-18 23:37 ET: PR #82 CI #229 passed for `915922ba60d27b10974c56862c70a061e4178319` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50433490730)); both artifacts unexpired. Regression commit `60e47b675ea2f5e03ade30d0d4d5fb0e5d2f6812` now replaces Accent and AccentInk during live theme switching; fresh exact-head CI required. Protection read denied (403), workstation offline, issue #54 and visual acceptance outstanding. No new screenshot evidence.
+
+
+## Evidence update — 2026-12-19
+- PR #82 exact-head Windows CI #230 passed for `6e7ea0106120b46d5dede542b2a9b9655e0d19a4` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50444374654)). Release candidate and standalone artifact metadata verified unexpired.
+- Dropdown chevron now rotates when open; runtime smoke checks cover open/closed state in the theme loop. Fresh CI required. Branch protection read returned 403; no merge. Issue #54, actual screenshots, reference approvals and owner acceptance remain outstanding. Sprint 29 gated.
+
+- 2026-12-20 (02:44 ET): PR #82 prior head `f9f03fd94173b1d9c9b5f1d0f76c37854b3f1173` passed Windows CI #233 ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50450390523)). Horizontal scrollbar minimum height and orientation regression added (`5c705f88`, `787916a5`); fresh exact-head CI required. Full protection read denied; no merge, screenshots or owner acceptance. Sprint 29 remains gated.
+
+- 2026-12-20 04:39 ET: CI #236 passed for `6450c233490eb4a501a8551059190897f962fa13` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50598022919)); artifacts unexpired. Dropdown item stretch/center defaults and theme regression added (`707881b7`, `163d27b6`); fresh exact-head CI required. Protection read 403; Windows workstation offline. Issue #54 remains open; no visual acceptance or scores.
+
+- 2026-12-20 11:36 ET: PR #82 Windows CI #240 passed all 18 steps for `4f784a97aa93def2f4bc3fa46d8102a114db3d29` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50645584176)); installer and standalone artifact metadata verified. Combined selected/highlighted dropdown indicator contrast fix (`a8af904e`) and template-state regression (`0c63e834`) require fresh CI. Protection details returned HTTP 403; no merge. Actual Windows screenshots and owner acceptance remain outstanding; no scores assigned.
+
+- 2026-12-20 13:44 ET: Windows CI #243 passed all 18 steps for `c9f5edc58a62066ba92333434253f6f2ef3f972e` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50657825814)), confirming recovery from CS0104. Installer and standalone artifact metadata verified unexpired. Dropdown row minimum height and theme regression (`8da299b0`, `e214e3c6`) require fresh exact-head CI. Branch protection read denied (403); rulesets empty, alternate rules endpoint rejected (400). No merge or visual acceptance; issue #54 remains open.
+
+## Evidence update — 2026-12-21 (12:39 ET)
+- PR #82 exact-head Windows CI #253 passed for `14084d789d3ae6c9c64d81eb762d61d00ef1a697` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50848993238)); installer and standalone artifact metadata verified unexpired. Track surface pixel alignment and runtime regression (`e57965469d9f3c999de05c3af61d3d6789f862ee`, `05131c75d93b6dbf17ba29bd3b24774eec7607d0`) require fresh exact-head CI. Full branch protection read returned 403; no merge. Issue #54 remains open; no screenshots or scores established. Sprint 29 remains gated.
