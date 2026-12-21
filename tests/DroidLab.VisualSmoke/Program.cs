@@ -287,6 +287,7 @@ internal static class Program
                 Check(grip!.SnapsToDevicePixels, "Vertical scrollbar grip snaps to device pixels");
                 Check(System.Windows.Media.VisualTreeHelper.GetParent(grip) is System.Windows.Controls.Grid hitAreaVertical && Equals(hitAreaVertical.Background, System.Windows.Media.Brushes.Transparent) && hitAreaVertical.SnapsToDevicePixels, "Vertical scrollbar thumb has a continuous hit surface");
                 var verticalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
+                Check(verticalSurface.SnapsToDevicePixels, "verticalSurface snaps to device pixels");
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
                 window.UpdateLayout();
@@ -314,6 +315,7 @@ internal static class Program
                 Check(horizontalGrip!.SnapsToDevicePixels, "Horizontal scrollbar grip snaps to device pixels");
                 Check(System.Windows.Media.VisualTreeHelper.GetParent(horizontalGrip) is System.Windows.Controls.Grid hitAreaHorizontal && Equals(hitAreaHorizontal.Background, System.Windows.Media.Brushes.Transparent) && hitAreaHorizontal.SnapsToDevicePixels, "Horizontal scrollbar thumb has a continuous hit surface");
                 var horizontalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
+                Check(horizontalSurface.SnapsToDevicePixels, "horizontalSurface snaps to device pixels");
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
                 window.UpdateLayout();
