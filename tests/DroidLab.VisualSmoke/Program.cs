@@ -283,6 +283,7 @@ internal static class Program
                 Check(Equals(scrollTrack.Thumb.Background, app.Resources["Ink"]), "ScrollBar thumb follows theme");
                 var grip = scrollTrack.Thumb.Template.FindName("Grip", scrollTrack.Thumb) as System.Windows.Controls.Border;
                 Check(grip != null && Equals(grip.Background, app.Resources["Ink"]), "Rendered scrollbar grip follows theme");
+                Check(grip != null && grip.MinWidth == 4 && grip.MinHeight == 4, "Scrollbar vertical grip minimum visible dimensions");
                 var verticalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
@@ -307,6 +308,7 @@ internal static class Program
                 horizontalTrack.Thumb.ApplyTemplate();
                 var horizontalGrip = horizontalTrack.Thumb.Template.FindName("Grip", horizontalTrack.Thumb) as System.Windows.Controls.Border;
                 Check(horizontalGrip != null && Equals(horizontalGrip.Background, app.Resources["Ink"]), "Horizontal scrollbar grip follows theme");
+                Check(horizontalGrip != null && horizontalGrip.MinWidth == 4 && horizontalGrip.MinHeight == 4, "Scrollbar horizontal grip minimum visible dimensions");
                 var horizontalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
