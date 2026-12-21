@@ -285,6 +285,7 @@ internal static class Program
                 Check(grip != null && Equals(grip.Background, app.Resources["Ink"]), "Rendered scrollbar grip follows theme");
                 Check(grip != null && grip.MinWidth == 4 && grip.MinHeight == 4, "Scrollbar vertical grip minimum visible dimensions");
                 Check(grip!.SnapsToDevicePixels, "Vertical scrollbar grip snaps to device pixels");
+                Check(System.Windows.Media.VisualTreeHelper.GetParent(grip) is System.Windows.Controls.Grid hitAreaVertical && Equals(hitAreaVertical.Background, System.Windows.Media.Brushes.Transparent), "Vertical scrollbar thumb has a continuous hit surface");
                 var verticalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
@@ -311,6 +312,7 @@ internal static class Program
                 Check(horizontalGrip != null && Equals(horizontalGrip.Background, app.Resources["Ink"]), "Horizontal scrollbar grip follows theme");
                 Check(horizontalGrip != null && horizontalGrip.MinWidth == 4 && horizontalGrip.MinHeight == 4, "Scrollbar horizontal grip minimum visible dimensions");
                 Check(horizontalGrip!.SnapsToDevicePixels, "Horizontal scrollbar grip snaps to device pixels");
+                Check(System.Windows.Media.VisualTreeHelper.GetParent(horizontalGrip) is System.Windows.Controls.Grid hitAreaHorizontal && Equals(hitAreaHorizontal.Background, System.Windows.Media.Brushes.Transparent), "Horizontal scrollbar thumb has a continuous hit surface");
                 var horizontalSurface = (System.Windows.Controls.Border)scroll.Template.FindName("ScrollSurface", scroll);
                 scroll.BorderBrush = System.Windows.Media.Brushes.Coral;
                 scroll.BorderThickness = new Thickness(1);
