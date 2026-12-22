@@ -118,3 +118,6 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 ## Evidence update — 2026-12-21 19:37 ET
 - PR #83 merged at `4c017466298d0486ac78a470db057e0a3bc38cf4` after exact-head Windows CI #256 passed ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50904958022)); installer and standalone metadata verified unexpired. PR #84 proposes compact navigation action feedback and theme regression. Fresh CI required. Issue #54 remains open; screenshots, scores and owner acceptance outstanding. Sprint 29 remains gated.
+
+## Evidence update — 2026-12-22 06:43 ET
+- PR #84 merged at `a1eb727a12b511ac76f3b88b867cb74d3a9cde01` after exact-head Windows CI #263 passed ([run](https://github.com/CodePhrex/DroidLab/actions/runs/51036550766)). PR #85 adds single-tab-stop workspace navigation and a runtime policy assertion; fresh CI required. Issue #54 remains open; actual screenshots and owner acceptance outstanding. Sprint 29 remains gated.
