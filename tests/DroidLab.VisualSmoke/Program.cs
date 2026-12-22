@@ -389,6 +389,8 @@ internal static class Program
             var toggle = (System.Windows.Controls.Primitives.ToggleButton)window.FindName("OutputCollapse");
             var row = (System.Windows.Controls.RowDefinition)window.FindName("OutputRow");
             var navigation = (System.Windows.Controls.ListBox)window.FindName("Navigation");
+            Check(toggle.IsChecked == true && output.Visibility == Visibility.Collapsed && row.Height.IsAuto, "Empty console starts collapsed");
+            toggle.IsChecked = false;
             output.Text = "Regression evidence";
             row.Height = new GridLength(240);
             toggle.IsChecked = true;
