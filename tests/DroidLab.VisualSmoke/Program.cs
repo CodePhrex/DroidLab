@@ -437,6 +437,7 @@ internal static class Program
                 toggle.IsChecked = compact;
                 window.UpdateLayout();
                 Check(root.ColumnDefinitions[0].Width.Value == (compact ? 76 : 268), "Sidebar width follows toggle");
+                Check(AutomationProperties.GetName(toggle) == (compact ? "Expand workspace navigation" : "Collapse workspace navigation"), "Sidebar toggle announces next action");
                 var header = (System.Windows.Controls.StackPanel)window.FindName("NavigationHeader");
                 var expected = compact ? Visibility.Collapsed : Visibility.Visible;
                 Check(header.Visibility == expected && search.Visibility == expected, "Explicit header and search visibility follows sidebar mode");
