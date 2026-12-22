@@ -419,6 +419,7 @@ internal static class Program
             var search = (System.Windows.Controls.TextBox)window.FindName("ModuleSearch");
             var root = (System.Windows.Controls.Grid)window.Content;
             Check(navigation.Items.Count == 18, "All workspace routes available");
+            Check(toggle.IsChecked != true && AutomationProperties.GetName(toggle) == "Collapse workspace navigation" && Equals(toggle.Content, "«") && Equals(toggle.ToolTip, "Collapse workspace navigation"), "Initial expanded sidebar announces collapse before any toggle");
             foreach (bool light in new[] { false, true, false })
             {
                 var picker = (System.Windows.Controls.ComboBox)window.FindName("AppearancePicker");
@@ -437,6 +438,9 @@ internal static class Program
                 toggle.IsChecked = compact;
                 window.UpdateLayout();
                 Check(root.ColumnDefinitions[0].Width.Value == (compact ? 76 : 268), "Sidebar width follows toggle");
+                Check(AutomationProperties.GetName(toggle) == (compact ? "Expand workspace navigation" : "Collapse workspace navigation"), "Sidebar toggle announces next action");
+                Check(Equals(toggle.Content, compact ? "»" : "«"), "Sidebar toggle glyph follows mode across themes");
+                Check(Equals(toggle.ToolTip, AutomationProperties.GetName(toggle)), "Sidebar tooltip matches accessible action across themes");
                 var header = (System.Windows.Controls.StackPanel)window.FindName("NavigationHeader");
                 var expected = compact ? Visibility.Collapsed : Visibility.Visible;
                 Check(header.Visibility == expected && search.Visibility == expected, "Explicit header and search visibility follows sidebar mode");

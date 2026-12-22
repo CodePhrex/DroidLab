@@ -114,3 +114,7 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 ## Evidence update — 2026-12-21 (12:39 ET)
 - PR #82 exact-head Windows CI #253 passed for `14084d789d3ae6c9c64d81eb762d61d00ef1a697` ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50848993238)); installer and standalone artifact metadata verified unexpired. Track surface pixel alignment and runtime regression (`e57965469d9f3c999de05c3af61d3d6789f862ee`, `05131c75d93b6dbf17ba29bd3b24774eec7607d0`) require fresh exact-head CI. Full branch protection read returned 403; no merge. Issue #54 remains open; no screenshots or scores established. Sprint 29 remains gated.
+
+
+## Evidence update — 2026-12-21 19:37 ET
+- PR #83 merged at `4c017466298d0486ac78a470db057e0a3bc38cf4` after exact-head Windows CI #256 passed ([run](https://github.com/CodePhrex/DroidLab/actions/runs/50904958022)); installer and standalone metadata verified unexpired. PR #84 proposes compact navigation action feedback and theme regression. Fresh CI required. Issue #54 remains open; screenshots, scores and owner acceptance outstanding. Sprint 29 remains gated.
