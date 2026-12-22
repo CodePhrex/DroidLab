@@ -419,6 +419,7 @@ internal static class Program
             var search = (System.Windows.Controls.TextBox)window.FindName("ModuleSearch");
             var root = (System.Windows.Controls.Grid)window.Content;
             Check(navigation.Items.Count == 18, "All workspace routes available");
+            Check(System.Windows.Input.KeyboardNavigation.GetTabNavigation(navigation) == System.Windows.Input.KeyboardNavigationMode.Once, "Workspace list uses a single keyboard tab stop");
             Check(toggle.IsChecked != true && AutomationProperties.GetName(toggle) == "Collapse workspace navigation" && Equals(toggle.Content, "«") && Equals(toggle.ToolTip, "Collapse workspace navigation"), "Initial expanded sidebar announces collapse before any toggle");
             foreach (bool light in new[] { false, true, false })
             {
