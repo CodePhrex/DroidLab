@@ -248,6 +248,12 @@ internal static class Program
                     app.Resources["Ink"]), "Expander header content follows live theme");
                 Check(headerContent.Content?.ToString() == sectionName, "Expander header content follows live label");
                 Check(headerContent.RecognizesAccessKey, "Expander rendered header recognizes access keys");
+                expander.Foreground = System.Windows.Media.Brushes.Coral;
+                window.UpdateLayout();
+                Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), header.Foreground), "Expander header content honors owner foreground");
+                expander.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
+                window.UpdateLayout();
+                Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Expander header content restores theme foreground");
                 expander.HeaderStringFormat = "Section: {0}";
                 window.UpdateLayout();
                 Check(headerContent.ContentStringFormat == expander.HeaderStringFormat, "Expander header honors string format");
