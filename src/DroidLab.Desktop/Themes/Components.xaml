@@ -95,7 +95,7 @@
                                     <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="8" BorderThickness="1" BorderBrush="Transparent">
                                         <DockPanel>
                                             <TextBlock x:Name="Chevron" DockPanel.Dock="Left" Text="&#x25B8;" Margin="0,0,8,0" Foreground="{TemplateBinding Foreground}"/>
-                                            <ContentPresenter RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                                            <ContentPresenter x:Name="RenderedHeaderContent" RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                                         </DockPanel>
                                     </Border>
                                     <ControlTemplate.Triggers>
