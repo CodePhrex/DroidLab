@@ -121,3 +121,6 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 ## Evidence update — 2026-12-22 06:43 ET
 - PR #84 merged at `a1eb727a12b511ac76f3b88b867cb74d3a9cde01` after exact-head Windows CI #263 passed ([run](https://github.com/CodePhrex/DroidLab/actions/runs/51036550766)). PR #85 adds single-tab-stop workspace navigation and a runtime policy assertion; fresh CI required. Issue #54 remains open; actual screenshots and owner acceptance outstanding. Sprint 29 remains gated.
+
+## Evidence update — 2026-12-23 11:40 ET
+- PR #85 merged at `718926d0d3cea9cff9ec037efea90621ba3659b6`; main Windows CI #267 passed. PR #86 prior head `0b984aa186e82b8bcf9a0ea8228fed12f57a1c02` passed [Windows CI #268](https://github.com/CodePhrex/DroidLab/actions/runs/51323865288); artifacts verified unexpired. Rendered Expander toggle alignment and runtime regression commits `a5eb0b26`, `0c256214`, `a310778f` require fresh exact-head CI. Full branch protection read returned 403; no merge. Workstation offline; no screenshots, scores or visual acceptance. Issue #54 remains open; Sprint 29 gated.
