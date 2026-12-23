@@ -248,6 +248,15 @@ internal static class Program
                     app.Resources["Ink"]), "Expander header content follows live theme");
                 Check(headerContent.Content?.ToString() == sectionName, "Expander header content follows live label");
                 Check(headerContent.RecognizesAccessKey, "Expander rendered header recognizes access keys");
+                var renderedHeader = header.Template.FindName("RenderedHeaderContent", header) as System.Windows.Controls.ContentPresenter
+                    ?? throw new Exception("Missing rendered toggle presenter");
+                Check(renderedHeader.HorizontalAlignment == header.HorizontalContentAlignment && renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter follows content alignment");
+                header.VerticalContentAlignment = System.Windows.VerticalAlignment.Bottom;
+                window.UpdateLayout();
+                Check(renderedHeader.VerticalAlignment == System.Windows.VerticalAlignment.Bottom, "Expander toggle presenter honors vertical alignment override");
+                header.ClearValue(System.Windows.Controls.Control.VerticalContentAlignmentProperty);
+                window.UpdateLayout();
+                Check(renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter restores vertical alignment");
                 expander.Foreground = System.Windows.Media.Brushes.Coral;
                 window.UpdateLayout();
                 Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), header.Foreground), "Expander header content honors owner foreground");
