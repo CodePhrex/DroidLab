@@ -257,6 +257,14 @@ internal static class Program
                 header.ClearValue(System.Windows.Controls.Control.VerticalContentAlignmentProperty);
                 window.UpdateLayout();
                 Check(renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter restores vertical alignment");
+                expander.HorizontalContentAlignment = HorizontalAlignment.Right;
+                expander.VerticalContentAlignment = VerticalAlignment.Bottom;
+                window.UpdateLayout();
+                Check(header.HorizontalContentAlignment == HorizontalAlignment.Right && header.VerticalContentAlignment == VerticalAlignment.Bottom && renderedHeader.HorizontalAlignment == HorizontalAlignment.Right && renderedHeader.VerticalAlignment == VerticalAlignment.Bottom, "Expander owner alignment reaches rendered header");
+                expander.ClearValue(System.Windows.Controls.Control.HorizontalContentAlignmentProperty);
+                expander.ClearValue(System.Windows.Controls.Control.VerticalContentAlignmentProperty);
+                window.UpdateLayout();
+                Check(header.HorizontalContentAlignment == expander.HorizontalContentAlignment && header.VerticalContentAlignment == expander.VerticalContentAlignment && renderedHeader.HorizontalAlignment == header.HorizontalContentAlignment && renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander rendered header restores owner alignment");
                 expander.Foreground = System.Windows.Media.Brushes.Coral;
                 window.UpdateLayout();
                 Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), header.Foreground), "Expander header content honors owner foreground");
