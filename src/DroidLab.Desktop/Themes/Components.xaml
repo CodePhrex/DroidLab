@@ -89,12 +89,12 @@
                         <ToggleButton x:Name="HeaderSite" DockPanel.Dock="Top"
                             AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
                             Foreground="{TemplateBinding Foreground}" Background="{TemplateBinding Background}"
-                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Padding="8"
                             IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                             >
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="ToggleButton">
-                                    <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="8" BorderThickness="1" BorderBrush="Transparent">
+                                    <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
                                         <DockPanel>
                                             <TextBlock x:Name="Chevron" DockPanel.Dock="Left" Text="&#x25B8;" Margin="0,0,8,0" Foreground="{TemplateBinding Foreground}"/>
                                             <ContentPresenter x:Name="RenderedHeaderContent" RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
