@@ -268,9 +268,11 @@ internal static class Program
                 expander.Foreground = System.Windows.Media.Brushes.Coral;
                 window.UpdateLayout();
                 Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), header.Foreground), "Expander header content honors owner foreground");
+                Check(Equals(renderedHeader.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), header.Foreground) && Equals(chevron.Foreground, header.Foreground), "Expander visible presenter and chevron honor owner foreground");
                 expander.ClearValue(System.Windows.Controls.Control.ForegroundProperty);
                 window.UpdateLayout();
                 Check(Equals(headerContent.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]), "Expander header content restores theme foreground");
+                Check(Equals(renderedHeader.GetValue(System.Windows.Documents.TextElement.ForegroundProperty), app.Resources["Ink"]) && Equals(chevron.Foreground, app.Resources["Ink"]), "Expander visible presenter and chevron restore theme foreground");
                 expander.HeaderStringFormat = "Section: {0}";
                 window.UpdateLayout();
                 Check(headerContent.ContentStringFormat == expander.HeaderStringFormat, "Expander header honors string format");
