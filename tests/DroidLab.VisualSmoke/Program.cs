@@ -231,6 +231,13 @@ internal static class Program
                 var header = expander.Template.FindName("HeaderSite", expander) as System.Windows.Controls.Primitives.ToggleButton
                     ?? throw new Exception("Missing themed Expander header");
                 header.ApplyTemplate();
+                Check(Equals(header.BorderBrush, expander.BorderBrush), "Expander header inherits semantic border brush");
+                expander.BorderBrush = System.Windows.Media.Brushes.Coral;
+                window.UpdateLayout();
+                Check(Equals(header.BorderBrush, expander.BorderBrush), "Expander header honors owner border brush");
+                expander.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
+                window.UpdateLayout();
+                Check(Equals(header.BorderBrush, expander.BorderBrush), "Expander header restores theme border brush");
                 var hoverTrigger = header.Template.Triggers.OfType<System.Windows.Trigger>().Single(t => t.Property == UIElement.IsMouseOverProperty && Equals(t.Value, true));
                 Check(hoverTrigger.Setters.OfType<System.Windows.Setter>().Any(s => s.TargetName == "HeaderBorder" && s.Property == System.Windows.Controls.Border.BackgroundProperty && s.Value is System.Windows.DynamicResourceExtension resource && Equals(resource.ResourceKey, "Edge")), "Expander hover uses semantic theme brush");
                 var sectionName = light ? "Light section" : "Dark section";
