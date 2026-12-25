@@ -124,3 +124,6 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 ## Evidence update — 2026-12-23 11:40 ET
 - PR #85 merged at `718926d0d3cea9cff9ec037efea90621ba3659b6`; main Windows CI #267 passed. PR #86 prior head `0b984aa186e82b8bcf9a0ea8228fed12f57a1c02` passed [Windows CI #268](https://github.com/CodePhrex/DroidLab/actions/runs/51323865288); artifacts verified unexpired. Rendered Expander toggle alignment and runtime regression commits `a5eb0b26`, `0c256214`, `a310778f` require fresh exact-head CI. Full branch protection read returned 403; no merge. Workstation offline; no screenshots, scores or visual acceptance. Issue #54 remains open; Sprint 29 gated.
+
+
+- 2026-12-25 13:41 ET: PR #86 prior head `bab879dcd858f25678fa80f90258d2cf7a32fc4b` passed Windows CI #275 (run 51695321503); both artifact metadata records unexpired. Rendered Expander header padding binding (`8f121f73`) and both-theme override/restoration regression (`408c1435`) added; fresh exact-head CI required. Branch protection details unavailable; remote workstation offline. Issue #54 and visual acceptance remain open.
