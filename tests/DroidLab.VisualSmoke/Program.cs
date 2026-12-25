@@ -251,6 +251,12 @@ internal static class Program
                 var renderedHeader = header.Template.FindName("RenderedHeaderContent", header) as System.Windows.Controls.ContentPresenter
                     ?? throw new Exception("Missing rendered toggle presenter");
                 Check(renderedHeader.HorizontalAlignment == header.HorizontalContentAlignment && renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter follows content alignment");
+                var headerBorder = (System.Windows.Controls.Border)header.Template.FindName("HeaderBorder", header);
+                Check(headerBorder.Padding == header.Padding && header.Padding == new System.Windows.Thickness(8), "Expander rendered header default padding");
+                header.SetCurrentValue(System.Windows.Controls.Control.PaddingProperty, new System.Windows.Thickness(12, 6, 10, 4));
+                Check(headerBorder.Padding == header.Padding, "Expander rendered header honors padding override");
+                header.SetCurrentValue(System.Windows.Controls.Control.PaddingProperty, new System.Windows.Thickness(8));
+                Check(headerBorder.Padding == header.Padding, "Expander rendered header restores padding");
                 header.VerticalContentAlignment = System.Windows.VerticalAlignment.Bottom;
                 window.UpdateLayout();
                 Check(renderedHeader.VerticalAlignment == System.Windows.VerticalAlignment.Bottom, "Expander toggle presenter honors vertical alignment override");
