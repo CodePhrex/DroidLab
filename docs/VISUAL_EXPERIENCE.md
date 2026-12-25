@@ -127,3 +127,5 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 
 - 2026-12-25 13:41 ET: PR #86 prior head `bab879dcd858f25678fa80f90258d2cf7a32fc4b` passed Windows CI #275 (run 51695321503); both artifact metadata records unexpired. Rendered Expander header padding binding (`8f121f73`) and both-theme override/restoration regression (`408c1435`) added; fresh exact-head CI required. Branch protection details unavailable; remote workstation offline. Issue #54 and visual acceptance remain open.
+
+- 2026-12-25 15:43 ET: PR #86 prior head `85b70a262b76d9dfaad4bbb1921efad420436311` passed Windows CI #277 (run 51830972678). Header toggle border brush propagation and both-theme regression added (`5a3bfb49`, `4bf35f95c`); fresh exact-head CI required. No visual acceptance; issue #54 open, workstation offline, branch protection requirements unverified.
