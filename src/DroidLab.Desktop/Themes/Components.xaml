@@ -79,6 +79,8 @@
     <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
     <Setter Property="Background" Value="{DynamicResource Surface}"/>
     <Setter Property="BorderBrush" Value="{DynamicResource Edge}"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Template">
         <Setter.Value>
             <ControlTemplate TargetType="Expander">
@@ -87,15 +89,16 @@
                         <ToggleButton x:Name="HeaderSite" DockPanel.Dock="Top"
                             AutomationProperties.Name="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
                             Foreground="{TemplateBinding Foreground}" Background="{TemplateBinding Background}"
-                            HorizontalContentAlignment="Stretch"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Padding="8"
                             IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                             >
                             <ToggleButton.Template>
                                 <ControlTemplate TargetType="ToggleButton">
-                                    <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="8" BorderThickness="1" BorderBrush="Transparent">
+                                    <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
                                         <DockPanel>
                                             <TextBlock x:Name="Chevron" DockPanel.Dock="Left" Text="&#x25B8;" Margin="0,0,8,0" Foreground="{TemplateBinding Foreground}"/>
-                                            <ContentPresenter RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}"/>
+                                            <ContentPresenter x:Name="RenderedHeaderContent" RecognizesAccessKey="True" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                                         </DockPanel>
                                     </Border>
                                     <ControlTemplate.Triggers>
@@ -106,7 +109,7 @@
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </ToggleButton.Template>
-                            <ContentPresenter ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" ContentStringFormat="{TemplateBinding HeaderStringFormat}" RecognizesAccessKey="True" TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Expander}}"/>
+                            <ContentPresenter ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" ContentStringFormat="{TemplateBinding HeaderStringFormat}" RecognizesAccessKey="True" TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"/>
                         </ToggleButton>
                         <ContentPresenter x:Name="ExpandSite" ContentSource="Content" Visibility="Collapsed" TextElement.Foreground="{TemplateBinding Foreground}" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </DockPanel>
