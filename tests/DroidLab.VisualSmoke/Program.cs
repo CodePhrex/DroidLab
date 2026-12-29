@@ -259,6 +259,12 @@ internal static class Program
                     ?? throw new Exception("Missing rendered toggle presenter");
                 Check(renderedHeader.HorizontalAlignment == header.HorizontalContentAlignment && renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter follows content alignment");
                 var headerBorder = (System.Windows.Controls.Border)header.Template.FindName("HeaderBorder", header);
+                expander.BorderBrush = System.Windows.Media.Brushes.Coral;
+                window.UpdateLayout();
+                Check(Equals(headerBorder.BorderBrush, header.BorderBrush), "Expander visible border honors owner brush");
+                expander.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
+                window.UpdateLayout();
+                Check(Equals(headerBorder.BorderBrush, header.BorderBrush), "Expander visible border restores theme brush");
                 Check(headerBorder.Padding == header.Padding && header.Padding == new System.Windows.Thickness(8), "Expander rendered header default padding");
                 header.SetCurrentValue(System.Windows.Controls.Control.PaddingProperty, new System.Windows.Thickness(12, 6, 10, 4));
                 Check(headerBorder.Padding == header.Padding, "Expander rendered header honors padding override");
