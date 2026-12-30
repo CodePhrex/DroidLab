@@ -133,3 +133,6 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 ## Evidence update — 2026-12-29 09:43 ET
 - PR #86 merged at `cc7a7b2112fda61639eae6ee28a3e317ee32983b` after exact-head Windows CI #278 passed. PR #87 binds the visible Expander header border and adds both-theme override/restoration checks (`a6b5b8f8`, `b9176239`); fresh CI required. Issue #54 remains open; workstation offline, screenshots and owner acceptance outstanding. Sprint 29 remains gated.
+
+
+- 2026-12-30 01:42 ET: PR #87 prior head `a7490427035235741593d600b352c3cb648ef4a1` passed Windows CI #282, all 18 steps; both artifacts unexpired. Expander rendered border thickness propagation (`8611690e`) and runtime override/restoration assertions (`33426c78`) added; fresh exact-head CI required. Protection read HTTP 403; alternate rules endpoint unsupported. Issue #54 and visual acceptance remain open.
