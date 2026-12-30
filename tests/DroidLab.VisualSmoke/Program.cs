@@ -259,6 +259,7 @@ internal static class Program
                     ?? throw new Exception("Missing rendered toggle presenter");
                 Check(renderedHeader.HorizontalAlignment == header.HorizontalContentAlignment && renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter follows content alignment");
                 var headerBorder = (System.Windows.Controls.Border)header.Template.FindName("HeaderBorder", header);
+                Check(headerBorder.SnapsToDevicePixels, "Expander visible header border snaps to device pixels");
                 expander.BorderBrush = System.Windows.Media.Brushes.Coral;
                 window.UpdateLayout();
                 Check(Equals(headerBorder.BorderBrush, header.BorderBrush), "Expander visible border honors owner brush");
