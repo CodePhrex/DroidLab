@@ -265,6 +265,12 @@ internal static class Program
                 expander.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
                 window.UpdateLayout();
                 Check(Equals(headerBorder.BorderBrush, header.BorderBrush), "Expander visible border restores theme brush");
+                expander.BorderThickness = new System.Windows.Thickness(2, 3, 4, 5);
+                window.UpdateLayout();
+                Check(header.BorderThickness == expander.BorderThickness && headerBorder.BorderThickness == expander.BorderThickness, "Expander visible border honors owner thickness");
+                expander.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
+                window.UpdateLayout();
+                Check(header.BorderThickness == expander.BorderThickness && headerBorder.BorderThickness == expander.BorderThickness, "Expander visible border restores thickness");
                 Check(headerBorder.Padding == header.Padding && header.Padding == new System.Windows.Thickness(8), "Expander rendered header default padding");
                 header.SetCurrentValue(System.Windows.Controls.Control.PaddingProperty, new System.Windows.Thickness(12, 6, 10, 4));
                 Check(headerBorder.Padding == header.Padding, "Expander rendered header honors padding override");
