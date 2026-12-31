@@ -136,3 +136,6 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 
 - 2026-12-30 01:42 ET: PR #87 prior head `a7490427035235741593d600b352c3cb648ef4a1` passed Windows CI #282, all 18 steps; both artifacts unexpired. Expander rendered border thickness propagation (`8611690e`) and runtime override/restoration assertions (`33426c78`) added; fresh exact-head CI required. Protection read HTTP 403; alternate rules endpoint unsupported. Issue #54 and visual acceptance remain open.
+
+
+- 2026-12-30 21:45 ET: PR #87 exact-head Windows CI #286 passed all 18 steps for `5c7ae5e7c25e6a817034d2b8b6d8192f6e7d8109` (run 52845487311); both artifacts unexpired. Header overflow clipping and both-theme template regression (`98311367`, `6c7c2e67`) require fresh exact-head CI. Protection read HTTP 403; rulesets list empty, workstation offline. Issue #54 and visual acceptance remain open; no screenshots or scores.
