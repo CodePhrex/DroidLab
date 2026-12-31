@@ -258,6 +258,7 @@ internal static class Program
                 var renderedHeader = header.Template.FindName("RenderedHeaderContent", header) as System.Windows.Controls.ContentPresenter
                     ?? throw new Exception("Missing rendered toggle presenter");
                 Check(renderedHeader.HorizontalAlignment == header.HorizontalContentAlignment && renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter follows content alignment");
+                Check(renderedHeader.ClipToBounds, "Expander rendered header clips overflow within layout bounds");
                 var headerBorder = (System.Windows.Controls.Border)header.Template.FindName("HeaderBorder", header);
                 Check(headerBorder.SnapsToDevicePixels, "Expander visible header border snaps to device pixels");
                 expander.BorderBrush = System.Windows.Media.Brushes.Coral;
