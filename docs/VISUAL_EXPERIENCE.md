@@ -139,3 +139,6 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 
 - 2026-12-30 21:45 ET: PR #87 exact-head Windows CI #286 passed all 18 steps for `5c7ae5e7c25e6a817034d2b8b6d8192f6e7d8109` (run 52845487311); both artifacts unexpired. Header overflow clipping and both-theme template regression (`98311367`, `6c7c2e67`) require fresh exact-head CI. Protection read HTTP 403; rulesets list empty, workstation offline. Issue #54 and visual acceptance remain open; no screenshots or scores.
+
+
+- 2026-12-31 23:44 ET: PR #87 prior head `e122258ee02e96b3b1a2e5b03f3da96deecb033b` passed Windows CI #289 (18 steps); both artifacts unexpired. Expander header fractional-DPI layout rounding (`4be6d7e`) and both-theme regression (`c7da75b`) added; fresh exact-head CI required. Full protection read returned 403; workstation offline. Issue #54 remains open; no visual acceptance or screenshots.
