@@ -261,6 +261,7 @@ internal static class Program
                 Check(renderedHeader.ClipToBounds, "Expander rendered header clips overflow within layout bounds");
                 var headerBorder = (System.Windows.Controls.Border)header.Template.FindName("HeaderBorder", header);
                 Check(headerBorder.SnapsToDevicePixels, "Expander visible header border snaps to device pixels");
+                Check(headerBorder.UseLayoutRounding, "Expander visible header rounds layout at fractional DPI");
                 expander.BorderBrush = System.Windows.Media.Brushes.Coral;
                 window.UpdateLayout();
                 Check(Equals(headerBorder.BorderBrush, header.BorderBrush), "Expander visible border honors owner brush");
