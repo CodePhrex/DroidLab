@@ -129,3 +129,18 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 - 2026-12-25 13:41 ET: PR #86 prior head `bab879dcd858f25678fa80f90258d2cf7a32fc4b` passed Windows CI #275 (run 51695321503); both artifact metadata records unexpired. Rendered Expander header padding binding (`8f121f73`) and both-theme override/restoration regression (`408c1435`) added; fresh exact-head CI required. Branch protection details unavailable; remote workstation offline. Issue #54 and visual acceptance remain open.
 
 - 2026-12-25 15:43 ET: PR #86 prior head `85b70a262b76d9dfaad4bbb1921efad420436311` passed Windows CI #277 (run 51830972678). Header toggle border brush propagation and both-theme regression added (`5a3bfb49`, `4bf35f95c`); fresh exact-head CI required. No visual acceptance; issue #54 open, workstation offline, branch protection requirements unverified.
+
+
+## Evidence update — 2026-12-29 09:43 ET
+- PR #86 merged at `cc7a7b2112fda61639eae6ee28a3e317ee32983b` after exact-head Windows CI #278 passed. PR #87 binds the visible Expander header border and adds both-theme override/restoration checks (`a6b5b8f8`, `b9176239`); fresh CI required. Issue #54 remains open; workstation offline, screenshots and owner acceptance outstanding. Sprint 29 remains gated.
+
+
+- 2026-12-30 01:42 ET: PR #87 prior head `a7490427035235741593d600b352c3cb648ef4a1` passed Windows CI #282, all 18 steps; both artifacts unexpired. Expander rendered border thickness propagation (`8611690e`) and runtime override/restoration assertions (`33426c78`) added; fresh exact-head CI required. Protection read HTTP 403; alternate rules endpoint unsupported. Issue #54 and visual acceptance remain open.
+
+
+- 2026-12-30 21:45 ET: PR #87 exact-head Windows CI #286 passed all 18 steps for `5c7ae5e7c25e6a817034d2b8b6d8192f6e7d8109` (run 52845487311); both artifacts unexpired. Header overflow clipping and both-theme template regression (`98311367`, `6c7c2e67`) require fresh exact-head CI. Protection read HTTP 403; rulesets list empty, workstation offline. Issue #54 and visual acceptance remain open; no screenshots or scores.
+
+
+- 2026-12-31 23:44 ET: PR #87 prior head `e122258ee02e96b3b1a2e5b03f3da96deecb033b` passed Windows CI #289 (18 steps); both artifacts unexpired. Expander header fractional-DPI layout rounding (`4be6d7e`) and both-theme regression (`c7da75b`) added; fresh exact-head CI required. Full protection read returned 403; workstation offline. Issue #54 remains open; no visual acceptance or screenshots.
+
+- 2027-01-02 07:35 ET: PR #87 prior head `7bf4718d807f77dd4732a7a25e44cf617673f246` passed Windows CI #292 (18 steps); both artifact metadata records unexpired. Dropdown popup pixel alignment (`2244fd79`) and both-theme smoke assertion (`4921ceb6`) added; fresh exact-head CI required. Full protection read HTTP 403; workstation offline. Issue #54 and visual acceptance remain open.

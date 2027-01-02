@@ -145,6 +145,7 @@ internal static class Program
                 var popupSurface = popup.Child as System.Windows.Controls.Border
                     ?? throw new Exception("Missing popup surface");
                 Check(Equals(popupSurface.Background, combo.Background) && Equals(popupSurface.BorderBrush, combo.BorderBrush), "Popup surface follows owner theme");
+                Check(popupSurface.UseLayoutRounding && popupSurface.SnapsToDevicePixels, "Dropdown popup surface aligns borders at fractional DPI");
                 var customEdge = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Coral);
                 combo.Background = customSurface;
                 combo.BorderBrush = customEdge;
@@ -258,7 +259,22 @@ internal static class Program
                 var renderedHeader = header.Template.FindName("RenderedHeaderContent", header) as System.Windows.Controls.ContentPresenter
                     ?? throw new Exception("Missing rendered toggle presenter");
                 Check(renderedHeader.HorizontalAlignment == header.HorizontalContentAlignment && renderedHeader.VerticalAlignment == header.VerticalContentAlignment, "Expander toggle presenter follows content alignment");
+                Check(renderedHeader.ClipToBounds, "Expander rendered header clips overflow within layout bounds");
                 var headerBorder = (System.Windows.Controls.Border)header.Template.FindName("HeaderBorder", header);
+                Check(headerBorder.SnapsToDevicePixels, "Expander visible header border snaps to device pixels");
+                Check(headerBorder.UseLayoutRounding, "Expander visible header rounds layout at fractional DPI");
+                expander.BorderBrush = System.Windows.Media.Brushes.Coral;
+                window.UpdateLayout();
+                Check(Equals(headerBorder.BorderBrush, header.BorderBrush), "Expander visible border honors owner brush");
+                expander.ClearValue(System.Windows.Controls.Control.BorderBrushProperty);
+                window.UpdateLayout();
+                Check(Equals(headerBorder.BorderBrush, header.BorderBrush), "Expander visible border restores theme brush");
+                expander.BorderThickness = new System.Windows.Thickness(2, 3, 4, 5);
+                window.UpdateLayout();
+                Check(header.BorderThickness == expander.BorderThickness && headerBorder.BorderThickness == expander.BorderThickness, "Expander visible border honors owner thickness");
+                expander.ClearValue(System.Windows.Controls.Control.BorderThicknessProperty);
+                window.UpdateLayout();
+                Check(header.BorderThickness == expander.BorderThickness && headerBorder.BorderThickness == expander.BorderThickness, "Expander visible border restores thickness");
                 Check(headerBorder.Padding == header.Padding && header.Padding == new System.Windows.Thickness(8), "Expander rendered header default padding");
                 header.SetCurrentValue(System.Windows.Controls.Control.PaddingProperty, new System.Windows.Thickness(12, 6, 10, 4));
                 Check(headerBorder.Padding == header.Padding, "Expander rendered header honors padding override");
