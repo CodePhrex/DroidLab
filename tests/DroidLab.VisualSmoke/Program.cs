@@ -145,6 +145,7 @@ internal static class Program
                 var popupSurface = popup.Child as System.Windows.Controls.Border
                     ?? throw new Exception("Missing popup surface");
                 Check(Equals(popupSurface.Background, combo.Background) && Equals(popupSurface.BorderBrush, combo.BorderBrush), "Popup surface follows owner theme");
+                Check(popupSurface.UseLayoutRounding && popupSurface.SnapsToDevicePixels, "Dropdown popup surface aligns borders at fractional DPI");
                 var customEdge = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Colors.Coral);
                 combo.Background = customSurface;
                 combo.BorderBrush = customEdge;
