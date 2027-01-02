@@ -142,3 +142,5 @@ Palette: canvas #0B1119, surface #182433, accent #00E5B0, blue #398CFF, ink #F2F
 
 
 - 2026-12-31 23:44 ET: PR #87 prior head `e122258ee02e96b3b1a2e5b03f3da96deecb033b` passed Windows CI #289 (18 steps); both artifacts unexpired. Expander header fractional-DPI layout rounding (`4be6d7e`) and both-theme regression (`c7da75b`) added; fresh exact-head CI required. Full protection read returned 403; workstation offline. Issue #54 remains open; no visual acceptance or screenshots.
+
+- 2027-01-02 07:35 ET: PR #87 prior head `7bf4718d807f77dd4732a7a25e44cf617673f246` passed Windows CI #292 (18 steps); both artifact metadata records unexpired. Dropdown popup pixel alignment (`2244fd79`) and both-theme smoke assertion (`4921ceb6`) added; fresh exact-head CI required. Full protection read HTTP 403; workstation offline. Issue #54 and visual acceptance remain open.
